@@ -6,6 +6,8 @@ date: "2026-11-28"
 
 **In progress!**
 
+*Warning: this website probably loads slowly because of the large amount of \(\LaTeX\) used.*
+
 I learned some category theory and abstract algebra in Math 55a at Harvard, so here's (trying to) understand the [Infamous](https://www.reddit.com/r/ProgrammerHumor/comments/1ctgnng/amonadisamonoidinthecategoryofendofunctors/) [Sentence](https://james-iry.blogspot.com/2009/05/brief-incomplete-and-mostly-wrong.html).
 
 **<u>Definition</u> (Monad).** A *monad* is a monoid in the category of endofunctors. {{< p_qed >}}
@@ -667,22 +669,86 @@ Which means that \(\alpha_{\overline{G}(X)}\circ F(\beta'_X)=F'(\beta'_X)\circ\a
 \]
 The derivation is left as an exercise to the reader.
 
-#### Define unit object
+#### Define unit object and unitors
 
 Define the unit object to be the identity functor \(\Id_\CC\) that maps each object and morphism in \(\CC\) to itself.
 
-#### Define associator and unitors
+Let \(F\in\Ob(\End(\CC))\) be an endofunctor. We want to define, for all objects/endofunctors \(F\), the left unitor \(L_F:\Id_\CC\otimes F\xRightarrow{\sim} F\) and right unitor \(R_F:F\otimes \Id_\CC\xRightarrow{\sim} F\). Both are morphisms in \(\End(\CC)\), i.e. natural transformations. \(\Id_\CC,F\) are objects in the category \(\End(\CC)\), so by definition of the tensor product \(\otimes\) in this category as functor composition, \(\Id_\CC\otimes F=\Id_\CC\circ F\) and \(F\otimes\Id_\CC=F\circ\Id_\CC\).
 
-TODO
+Note we use \(\xRightarrow{\sim}\) to denote an isomorphism in \(\End(\CC)\), which are invertible natural transformations.
+
+Thus, the unitors are natural transformations \(L_F:\Id_\CC\circ F\xRightarrow{\sim} F\) and \(R_F:F\circ \Id_\CC\xRightarrow{\sim} F\). Which means their components at the object \(X\in\Ob(\CC)\) are morphisms in \(\CC\): \((L_F)_X:(\Id_\CC\circ F)(X)\to F(X)\) and \((R_F)_X:(F\circ\Id_\CC)(X)\to F(X)\). Notice that, by definition of the identity functor \(\Id_\CC\) as the functor \(\CC\to\CC\) mapping each object and morphism to itself by composition on both the left and right:
+\[
+    \Id_\CC\circ F
+    =F\circ \Id_\CC
+    =F
+\]
+Therefore the components of unitors at objects \(X\) in \(\CC\) are morphisms \((L_F)_X,(R_F)_X:F(X)\to F(X)\), and we define them as such:
+\[
+    (L_F)_X=(R_F)_X=\id_{F(X)}
+\]
+\(\id_{F(X)}\) is the identity morphism in \(\CC\) from the object \(F(X)\in\Ob(\CC)\) to itself, since \(F:\CC\to\CC\) is an endofunctor. This definition of the unitors \(L_F,R_F\) is an isomorphism because each component is an identity morphism \(\id_{F(X)}\) in \(\CC\), which must be invertible.
+
+Next we show that \(L_F,R_F\) are morphisms in \(\End(\CC)\), as required by the definition of a monoidal category, i.e. they are natural transformations of functors. For all \(X,Y\in\Ob(\CC)\), the components of the unitor natural transformations are \((L_F)_X=(R_F)_X=\id_{F(X)}: F(X)\to F(X)\) and likewise for \(Y\). For all morphisms \(\phi:X\to Y\) in \(\CC\), the diagram below clearly commutes, by definition of the identity morphism in \(\CC\):
+\[
+\begin{CD}
+F(X) @> F(\phi) >> F(Y) \\
+@V \id_{F(X)} VV @VV \id_{F(Y)} V \\
+F(X) @>> F(\phi) > F(Y)
+\end{CD}
+\]
+Since we know each component of \(L_F\) and \(R_F\), we can define them as the identity natural transformation (because the component of \(1_F\) at \(X\in\Ob(\CC)\) is simply the identity morphism \(\id_{F(X)}:F(X)\to F(X)\) in \(\CC\)):
+\[
+    L_F=R_F=1_F:F\Rightarrow F
+\]
+(where \(F\in\Ob(\End(\CC))\) is an endofunctor of \(\CC\).)
+
+#### Define associator
+
+Let \(F,G,H\in\Ob(\End\CC)\) be objects and endomorphisms. Recall the associator \(\psi_{F,G,H}\) is an isomorphism such that:[^alphapsi]
+\[
+    \psi_{F,G,H}:(F\otimes G)\otimes H \xRightarrow{\sim} F\otimes(G\otimes H)
+\]
+[^alphapsi]: In the definition we use \(\alpha\) to mean the associator, but in this context, \(\alpha\) is already used for natural transformations of endofunctors. For this reason we use \(\psi\) as the associator.
+
+We defined the tensor product \(\otimes\) on objects/functors as simply functor composition. Therefore we need an isomorphism:
+\[
+    \psi_{F,G,H}:(F\circ G)\circ H \xRightarrow{\sim} F\circ(G\circ H)
+\]
+Now we define the component of the above natural transformation at \(X\in\Ob(\CC)\). The component would be a morphism in \(\CC\):
+\[\begin{aligned}
+    (\psi_{F,G,H})_X
+    &:\left((F\circ G)\circ H\right)(X) \xrightarrow{\sim} \left(F\circ(G\circ H)\right)(X) \\
+    &:(F\circ G)(H(X)) \xrightarrow{\sim} F((G\circ H)(X)) \\
+    &:F(G(H(X))) \xrightarrow{\sim} F(G(H(X)))
+\end{aligned}\]
+Define this component to be the identity morphism \(\id_{F(G(H(X)))}\), since \(F(G(H(X)))\in \Ob(\CC)\).
+\[
+    (\psi_{F,G,H})_X
+    =\id_{F(G(H(X)))}
+\]
+Intuitively, we can perform this "unwinding" because composition \(\circ\) of endofunctors \(\CC\to\CC\) is associative. Obviously this definition of the components \((\psi_{F,G,H})_X\) satisfies the naturality square: if \(X,Y\in\Ob(\CC)\) the top and bottom arrows are \(F(G(H(\phi)))\) with \(\phi:X\to Y\) and the vertical arrows are identities. So \(\psi_{F,G,H}\) as defined is a valid morphism in \(\End(\CC)\). Since we have each component, we see that the associator is the identity natural transformation:
+\[
+    \psi_{F,G,H}
+    =1_{(F\circ G)\circ H}
+    =1_{F\circ (G\circ H)}
+    =1_{F\circ G\circ H}
+\]
+The identity morphisms in both \(\CC\) (for the components at objects \(X\in\Ob(\CC)\)) and \(\End(\CC)\) are invertible, so \(\psi_{F,G,H}=1_{F\circ G\circ H}\) is invertible and thus an isomorphism.
+
+Again, we can do this because the composition of functors is associative.
 
 #### Check pentagon and triangle axioms
 
-TODO
+I can't lie, the pentagon and triangle axioms are trivial here. They would just be composing the identity natural transformation a bunch of times for both diagrams, so they have to commute.
 
+Thus completes our proof that \(\End(\CC)\) is a monoidal category with the choice of the tensor product, associator and unitors chosen above.{{< p_qed >}}
 
 ## Monoid Objects
 
-TODO
+**<u>Definition</u> (Monoidal object).** A *monoid object* in a monoidal category \(\CC\) with tensor product \(\otimes\) and unit object \(I\in\Ob(\CC)\) is an object \(M\in\Ob(\CC)\) together with two morphisms:
+- Multiplication: \(\mu: M\otimes M\to M\).
+- Unit: \(\eta: I\to M\).
 
 ## References {.unnumbered}
 

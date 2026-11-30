@@ -41,10 +41,11 @@
 	MathJax = {
 		tex: {
 			displayMath: [['\\[', '\\]'], ['$$', '$$']],  
-			inlineMath: [['\\(', '\\)']]                  
+			inlineMath: [['\\(', '\\)']],                  
+			packages: {'[+]': ['mathtools']}
 		},
 		loader:{
-			load: ['ui/safe']
+			load: ['ui/safe', '[tex]/mathtools']
 		},
 		options: {
 			enableMenu: false,
