@@ -371,5 +371,3 @@ It would help our accuracy greatly if we had these. Anyway, of course WAR doesn'
 - Split Ticket, [Wins Above Replacement Database](https://split-ticket.org/full-wins-above-replacement-war-database/).
 - Too much from Wikipedia to count, but [VA elections](https://en.wikipedia.org/wiki/Elections_in_Virginia) and [NJ elections](https://en.wikipedia.org/wiki/Elections_in_New_Jersey).
 
-(WWU = Western Washington University. Something about Washington, I guess.)
-
