@@ -28,6 +28,13 @@
 				<description>&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://github.com/glolichen/jlang&#34;&gt;Github&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Compiler for a simple C-like programming language in C using LLVM codegen backend. It might be more accurate to describe it as an LLVM frontend with ad-hoc lexing and recursive descent parser.&lt;/p&gt;&#xA;&lt;p&gt;JLang supports: for loops, if and if/else, integer types (8/16/32/64 bit signed), strict and static type checking, &lt;code&gt;getchar&lt;/code&gt;/&lt;code&gt;putchar&lt;/code&gt; terminal IO, functions and standard signed integer arithmetic.&lt;/p&gt;&#xA;&lt;p&gt;I tried to avoid using the stack (and therefore the LLVM &lt;code&gt;mem2reg&lt;/code&gt; pass), so the JLang compiler generates the static-single assignment form LLVM-IR directly (and therefore I had to program all control flows manually). This was a serious mistake in hindsight as things like &lt;a href=&#34;https://github.com/glolichen/jlang/blob/main/src/codegen/forloop.c&#34;&gt;loops&lt;/a&gt; have fairly horrific control flows when accounting for all possibilities. Pointers (and therefore arrays) are also quite complicated to deal with in SSA so I didn&amp;rsquo;t implement them. As a result JLang is &lt;em&gt;not&lt;/em&gt; Turing complete because it cannot access unbounded storage (memory). But learning how to generate/debug CFGs (control flow graphs, not context free grammar) manually and SSA form (phi nodes, etc) was cool.&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Automated Redistricting</title>
+				<link>http://localhost:1313/projects/redistrict/</link>
+				<pubDate>Sun, 02 Jan 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/projects/redistrict/</guid>
+				<description>&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://github.com/glolichen/redistrict&#34;&gt;Github&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;(Vibe coded) algorithmic redistricting tool using &lt;a href=&#34;https://arxiv.org/abs/1911.05725&#34;&gt;Recombination&lt;/a&gt; and optimization with simulated annealing or short bursts. Embedded below, also at &lt;a href=&#34;http://localhost:1313/redistrict&#34;&gt;link here&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;hr&gt;&lt;br&gt;&#xA;&lt;iframe src=&#34;https://jaydenli.dev/redistrict/&#34;&#xA;        style=&#34;display:block; width:100vw; max-width:100vw; height:90vh; border:0;&#xA;               position:relative; left:50%; transform:translateX(-50%);&#34;&#xA;        title=&#34;Redistricting tool&#34; loading=&#34;lazy&#34;&gt;&lt;/iframe&gt;</description>
+			</item>
+			<item>
 				<title>Chess Engine</title>
 				<link>http://localhost:1313/projects/chess/</link>
 				<pubDate>Sat, 01 Jan 2022 00:00:00 +0000</pubDate>

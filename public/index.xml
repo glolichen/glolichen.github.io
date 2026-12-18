@@ -21,20 +21,6 @@
 				<description>&lt;p&gt;&lt;strong&gt;In progress!&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;Warning: this website probably loads slowly because of the large amount of \(\LaTeX\) used.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;I learned some category theory and abstract algebra in Math 55a at Harvard, so here&amp;rsquo;s (trying to) understand the &lt;a href=&#34;https://www.reddit.com/r/ProgrammerHumor/comments/1ctgnng/amonadisamonoidinthecategoryofendofunctors/&#34;&gt;Infamous&lt;/a&gt; &lt;a href=&#34;https://james-iry.blogspot.com/2009/05/brief-incomplete-and-mostly-wrong.html&#34;&gt;Sentence&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;u&gt;Definition&lt;/u&gt; (Monad).&lt;/strong&gt; A &lt;em&gt;monad&lt;/em&gt; is a monoid in the category of endofunctors. &lt;span class=&#34;p_qed&#34;&gt;□&lt;/span&gt;&#xA;&#xA;&lt;/p&gt;&#xA;&lt;p&gt;Actually, this isn&amp;rsquo;t the most precise definition. I assumed &amp;ldquo;monoid&amp;rdquo; meant a monoid in abstract algebra, which it isn&amp;rsquo;t.&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; We might also ask: &amp;hellip; the category of endofunctors of &lt;em&gt;what&lt;/em&gt;? So, we have the more precise definition of a monad below:&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Linear Regression Model for 2026 Elections</title>
-				<link>http://localhost:1313/blog/election-2026/</link>
-				<pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/blog/election-2026/</guid>
-				<description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;TLDR: Generic ballot D+8.53, House D233-R202.&lt;/strong&gt; &lt;a href=&#34;#results&#34;&gt;Jump to results&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;We will create a simple model to predict the &lt;em&gt;generic ballot&lt;/em&gt; for the 2026 US midterm elections. Much has been said about polls and how they&amp;rsquo;re unreliable; overall, polls are pretty good and are themselves evolving into models in of themselves (sampling, weighting, demographics, response rate, etc). In recent memory (to my knowledge) polls have been wrong in &lt;em&gt;both&lt;/em&gt; directions (D-biased meaning overestimating democrats, and vice versa):&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Thoughts on Linux, Neovim, Hyprland, etc.</title>
-				<link>http://localhost:1313/blog/linux-neovim/</link>
-				<pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/blog/linux-neovim/</guid>
-				<description>&lt;p&gt;I started tinkering with Linux (and the rest of my computer) during the COVID lockdown (like may others, I gather). My first thought was, &amp;ldquo;I want to be cool&amp;rdquo; (I was like 13 at the time) so I tried Arch first. Of course Arch Linux installation isn&amp;rsquo;t the easiest thing (especially for a dumb 7th grader) so of course I bricked my system (probably). Fortunately I had a full backup of my disk and I learned to start with something more manageable first.&lt;/p&gt;</description>
-			</item>
-			<item>
 				<title>AP Physics C Notes</title>
 				<link>http://localhost:1313/blog/physics-notes/</link>
 				<pubDate>Sun, 24 May 2026 00:00:00 +0000</pubDate>
@@ -56,6 +42,13 @@
 				<description>&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://github.com/glolichen/jlang&#34;&gt;Github&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Compiler for a simple C-like programming language in C using LLVM codegen backend. It might be more accurate to describe it as an LLVM frontend with ad-hoc lexing and recursive descent parser.&lt;/p&gt;&#xA;&lt;p&gt;JLang supports: for loops, if and if/else, integer types (8/16/32/64 bit signed), strict and static type checking, &lt;code&gt;getchar&lt;/code&gt;/&lt;code&gt;putchar&lt;/code&gt; terminal IO, functions and standard signed integer arithmetic.&lt;/p&gt;&#xA;&lt;p&gt;I tried to avoid using the stack (and therefore the LLVM &lt;code&gt;mem2reg&lt;/code&gt; pass), so the JLang compiler generates the static-single assignment form LLVM-IR directly (and therefore I had to program all control flows manually). This was a serious mistake in hindsight as things like &lt;a href=&#34;https://github.com/glolichen/jlang/blob/main/src/codegen/forloop.c&#34;&gt;loops&lt;/a&gt; have fairly horrific control flows when accounting for all possibilities. Pointers (and therefore arrays) are also quite complicated to deal with in SSA so I didn&amp;rsquo;t implement them. As a result JLang is &lt;em&gt;not&lt;/em&gt; Turing complete because it cannot access unbounded storage (memory). But learning how to generate/debug CFGs (control flow graphs, not context free grammar) manually and SSA form (phi nodes, etc) was cool.&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Automated Redistricting</title>
+				<link>http://localhost:1313/projects/redistrict/</link>
+				<pubDate>Sun, 02 Jan 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/projects/redistrict/</guid>
+				<description>&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://github.com/glolichen/redistrict&#34;&gt;Github&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;(Vibe coded) algorithmic redistricting tool using &lt;a href=&#34;https://arxiv.org/abs/1911.05725&#34;&gt;Recombination&lt;/a&gt; and optimization with simulated annealing or short bursts. Embedded below, also at &lt;a href=&#34;http://localhost:1313/redistrict&#34;&gt;link here&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;hr&gt;&lt;br&gt;&#xA;&lt;iframe src=&#34;https://jaydenli.dev/redistrict/&#34;&#xA;        style=&#34;display:block; width:100vw; max-width:100vw; height:90vh; border:0;&#xA;               position:relative; left:50%; transform:translateX(-50%);&#34;&#xA;        title=&#34;Redistricting tool&#34; loading=&#34;lazy&#34;&gt;&lt;/iframe&gt;</description>
+			</item>
+			<item>
 				<title>Chess Engine</title>
 				<link>http://localhost:1313/projects/chess/</link>
 				<pubDate>Sat, 01 Jan 2022 00:00:00 +0000</pubDate>
@@ -67,7 +60,7 @@
 				<link>http://localhost:1313/blog/misc/</link>
 				<pubDate>Sat, 01 Jan 2022 00:00:00 +0000</pubDate>
 				<guid>http://localhost:1313/blog/misc/</guid>
-				<description>&lt;p&gt;Other potentially fun and cool things of some important to me.&lt;/p&gt;&#xA;&lt;p&gt;I named &lt;a href=&#34;https://cityquiz.io/quizzes/usa/share/3081670&#34;&gt;548 US cities comprising 32.63% of the population&lt;/a&gt; (approximately &lt;a href=&#34;https://iafisher.com/blog/2020/11/usa-cities-stats&#34;&gt;95th&lt;/a&gt; percentile but I forgor Delaware 💀). Pretty much just places I have heard of, seen in movies, books, the news, maps and media, have been to, seen road signs of, heard of FRC teams from, etc. I got some very rare places buy guessing names I thought would be places elsewhere (like &amp;ldquo;Hyannis, Nebraska&amp;rdquo;).&lt;/p&gt;</description>
+				<description>&lt;p&gt;I named &lt;a href=&#34;https://cityquiz.io/quizzes/usa/share/3168694&#34;&gt;626 US cities comprising 34.43% of the population&lt;/a&gt; (approximately &lt;a href=&#34;https://iafisher.com/blog/2020/11/usa-cities-stats&#34;&gt;96th&lt;/a&gt; percentile).&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

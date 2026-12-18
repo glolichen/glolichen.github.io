@@ -1,7 +1,7 @@
 ---
 title: Linear Regression Model for 2026 Elections
 author: 'Jayden Li'
-date: '2026-10-16'
+date: '3000-10-16'
 params:
   math: true
 ---
