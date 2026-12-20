@@ -12,7 +12,7 @@ I learned some category theory and abstract algebra in Math 55a at Harvard, so h
 
 **<u>Definition</u> (Monad).** A *monad* is a monoid in the category of endofunctors. {{< p_qed >}}
 
-Actually, this isn't the most precise definition. I assumed "monoid" meant a monoid in abstract algebra, which it isn't.[^monoid] We might also ask: ... the category of endofunctors of *what*? So, we have the more precise definition of a monad below:
+Actually, this isn't the most precise definition. "Monoid" does not refer to monoids in abstract algebra (but are closely related).[^monoid] We might also ask: ... the category of endofunctors of *what*? So, we have the more precise definition of a monad below:
 
 [^monoid]: In abstract algebra, a *monoid* is a set \(S\) together with a binary operator \(m:S\times S\to S\) called the *law of composition* satisfying two axioms (using the shorthand for the law of composition \(ab:=m(a,b)\) for all \(a,b\in S\)):
      - Identity. There exists an element \(e\in S\) such that \(ae=ea=a\) for all \(a\in S\).
@@ -740,20 +740,123 @@ Again, we can do this because the composition of functors is associative.
 
 #### Check pentagon and triangle axioms
 
-I can't lie, the pentagon and triangle axioms are trivial here. They would just be composing the identity natural transformation a bunch of times for both diagrams, so they have to commute.
+The pentagon and triangle axioms are fairly trivial here. They would just be composing the identity natural transformation a bunch of times for both diagrams, so they have to commute.
 
 Thus completes our proof that \(\End(\CC)\) is a monoidal category with the choice of the tensor product, associator and unitors chosen above.{{< p_qed >}}
 
 ## Monoid Objects
 
-**<u>Definition</u> (Monoidal object).** A *monoid object* in a monoidal category \(\CC\) with tensor product \(\otimes\) and unit object \(I\in\Ob(\CC)\) is an object \(M\in\Ob(\CC)\) together with two morphisms:
+**<u>Definition</u> (Monoid object).** Let \(\CC\) be a monoidal category with:
+- Tensor product \(\otimes:\CC\times\CC\to\CC\);
+- Unit object \(I\in\Ob(\CC)\);
+- For any three objects \(X,Y,Z\in\Ob(\CC)\), the associator \(\alpha_{X,Y,Z}:(X\otimes Y)\otimes Z\xrightarrow{\sim} X\otimes(Y\otimes Z)\);
+- For any object \(X\in\Ob(\CC)\), the left and right unitors \(L_X:I\otimes X\xrightarrow{\sim} X\) and \(R_X:X\otimes I\xrightarrow{\sim} X\).
+
+A *monoid object* in the \(\CC\) is an object \(M\in\Ob(\CC)\) together with the following morphisms:
 - Multiplication: \(\mu: M\otimes M\to M\).
 - Unit: \(\eta: I\to M\).
+
+such that the following pentagon diagram:
+\[\begin{CD}
+(M\otimes M)\otimes M @>{\alpha}>> M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
+@V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
+M\otimes M @>{\mu}>> M @= M \\
+\end{CD}
+\]
+and the unitor diagram:
+\[
+\begin{CD}
+I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
+@V{L_M}VV @VV{\mu}V @VV{R_M}V \\
+M @= M @= M
+\end{CD}
+\]
+both commute. The pentagon diagram is similar to that of the monoidal category: we can get \((M\otimes M)\otimes M\) down to just \(M\) by applying the multiplication operation \(\mu\) twice, or equivalently by reparenthesizing first with the associator, and then multiplying twice. The unitor diagram says that you can use the unit morphism \(\eta\) to get \(I\otimes M\) or \(M\otimes I\) to \(M\) in two ways: by applying the left or right unitors directly, or by using the unit morphism \(\eta\) to get them down to \(M\otimes M\) first, and then using multiplication \(\mu\). {{< p_qed >}}
+
+<details open>
+<summary>Example: Monoid in abstract algebra</summary>
+
+A monoid in abstract algebra is a monoid object in the monoidal category of sets! (A monoid is a group without the inverse axiom.[^monoid])
+
+The category of sets is denoted \(\newcommand{Set}{\mathrm{Set}}\Set\). The objects in this category are sets, the morphisms are functions between sets, and the composition operator is standard function composition. Specifically, if \(A,B\in\Ob(\Set)\) are sets, then the hom-set is \(\Hom(A,B)=\{\text{functions }A\to B\}\). If \(A,B,C\in\Ob(\Set)\) and \(f:A\to B,g:B\to C\) are morphisms/functions, then \(g\circ f\in\Hom(A,C)\) is given by composition of functions.
+
+\(\Set\) can be made into a monoidal category by defining the tensor product \(\otimes\) as the Cartesian product. If \(A,B\in\Ob(\Set)\) are sets, then their tensor product is:
+\[
+    A\otimes B
+    =A\times B
+    =\{ (a,b) \mid a\in A,b\in B \}
+    \in \Set
+\]
+Let \(f:A\to C, g:B\to D\) be morphisms. The tensor product of morphisms \(f\otimes g\) act separately on the two entries of the Cartesian product \(A\times B\), with \(f\) on the \(A\) entry and \(g\) on the \(B\) entry.
+
+The associator \(\alpha_{A,B,C}:(A\otimes B)\otimes C\xrightarrow{\sim} A\otimes(B\otimes C)\) is a canonical isomorphism given by \(((a,b),c)\mapsto(a,(b,c))\).
+
+The unit object is any one-element set \(I=\{\star\}\in\Ob(\Set)\) (where \(\star\) is Literally Anything). The left and right unitors \(L_A:I\otimes A\to A\) and \(R_A:A\otimes I\to A\) are simply \(L_A:(\star,a)\mapsto a\) and \(R_A:(a,\star)\mapsto a\). These are injective because there is only one element \(\star\in I\), and thus these are canonical isomorphisms.
+
+Checking the pentagon and unitor axioms are left as an exercise to the reader.
+
+Now suppose we have a monoid object \(M\) in \(\Set\) with multiplication \(\mu\) and unit \(\eta\). \(M\) is simply a set. Then \(\mu:M\times M\to M\) is simply the monoid law/operation, and \(\eta\) is the map from \(\star\) to the identity \(e\) in the monoid \(M\). 
+
+\(\mu\) takes a pair of elements in \(M\) to an element in \(M\), so the (supposed) monoid law is closed. The identity axiom \(ea=ae=a\) for all \(a\in M\) is guaranteed by the unitor axiom, and associativity \(a(bc)=(ab)c\) follows from the pentagon diagram.
+</details>
+
+Recall that the category of endofunctors \(\End(\CC)\) have objects endofunctors \(\CC\to\CC\), morphisms natural transformations between endofunctors, and is made a monoidal category with tensor product given by composition of endofunctors. Further recall that the unit object in \(\End(\CC)\) is the identity endofunctor \(\Id_\CC\) mapping each object/endomorphism and morphism/natural transformation to itself.
+
+A monad in \(\CC\) is a monoid object in \(\End(\CC)\), that is:
+- An object/endomorphism \(M\in\Ob(\End(\CC))\);
+- A morphism \(\mu:M\otimes M\to M\), that is a natural transformation \(\mu:M\circ M\Rightarrow M\);
+- A morphism \(\eta:I\to M\), that is a natural transformation \(\eta:\Id_\CC\Rightarrow M\).
+
+Recall that the associator and unitors of \(\End(\CC)\) are identities: for objects/endofunctors \(F,G,H\in\Ob(\End(\CC))\), since the tensor product is composition and composition is associative:
+\[
+    (F\otimes G)\otimes H
+    =(F\circ G)\circ H
+    =F\circ(G\circ H)
+    =F\otimes(G\otimes H)
+\]
+Likewise the unit object is chosen to be \(\Id_\CC\), and:
+\[
+    I\otimes F
+    =\Id_\CC \circ F
+    =F
+    =F\circ\Id_\CC
+    =F\otimes I
+\]
+So the associator and unitor morphisms in \(\End(\CC)\) are simply the identity. More specifically they are the identity natural transformations: \(\alpha_{F,G,H}=1_{F,G,H}\) and \(L_F=R_F=1_F\). The component at \(X\in\Ob(\CC)\) of these are \((\alpha_{F,G,H})_X=(1_{F,G,H})_X=\id_{F(G(H(X)))}\), which is the identity morphism of the object \(F(G(H(X)))\in\Ob(\CC)\), and likewise for \(1_F\).
+
+Therefore the pentagon and unitor axioms for monoid objects reduce to (recall \(\otimes=\circ\)):
+\[\begin{CD}
+(M\otimes M)\otimes M @= M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
+@V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
+M\otimes M @>{\mu}>> M @= M \\
+\end{CD}
+\]
+and the unitor diagram:
+\[
+\begin{CD}
+I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
+@V{L_M}VV @VV{\mu}V @VV{R_X}V \\
+M @= M @= M
+\end{CD}
+\]
+
+
+
+To read these in \(\CC\), we compute the components of the four tensor products, using \((\alpha\otimes\beta)_X=\alpha_{G'(X)}\circ F(\beta_X)\) for \(\alpha:F\Rightarrow F'\), \(\beta:G\Rightarrow G'\), and the fact that functors preserve identities:
+\[\begin{aligned}
+    (\mu\otimes 1_T)_X&=\mu_{T(X)}\circ T(T(\id_{T(X)}))=\mu_{T(X)}, &\qquad
+    (1_T\otimes\mu)_X&=\id_{T(T(X))}\circ T(\mu_X)=T(\mu_X), \\
+    (\eta\otimes 1_T)_X&=\eta_{T(X)}\circ\Id_\CC(\id_{T(X)})=\eta_{T(X)}, &\qquad
+    (1_T\otimes\eta)_X&=\id_{T(T(X))}\circ T(\eta_X)=T(\eta_X).
+\end{aligned}\]
+
+
 
 ## References {.unnumbered}
 
 - Joseph D. Harris, Math 55 lecture notes.
 - [https://en.wikipedia.org/wiki/Category_(mathematics)](https://en.wikipedia.org/wiki/Category_(mathematics)).
+- [https://en.wikipedia.org/wiki/Monoid_(category_theory)](https://en.wikipedia.org/wiki/Monoid_(category_theory))
 - [https://en.wikipedia.org/wiki/Functor](https://en.wikipedia.org/wiki/Functor).
 - [https://en.wikipedia.org/wiki/Product_category](https://en.wikipedia.org/wiki/Product_category).
 - [https://en.wikipedia.org/wiki/Monoidal_category](https://en.wikipedia.org/wiki/Monoidal_category).

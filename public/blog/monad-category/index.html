@@ -69,7 +69,7 @@
 <p><strong><u>Definition</u> (Monad).</strong> A <em>monad</em> is a monoid in the category of endofunctors. <span class="p_qed">□</span>
 
 </p>
-<p>Actually, this isn&rsquo;t the most precise definition. I assumed &ldquo;monoid&rdquo; meant a monoid in abstract algebra, which it isn&rsquo;t.<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> We might also ask: &hellip; the category of endofunctors of <em>what</em>? So, we have the more precise definition of a monad below:</p>
+<p>Actually, this isn&rsquo;t the most precise definition. &ldquo;Monoid&rdquo; does not refer to monoids in abstract algebra (but are closely related).<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> We might also ask: &hellip; the category of endofunctors of <em>what</em>? So, we have the more precise definition of a monad below:</p>
 <p><strong><u>Definition</u> (Monad).</strong> A <em>monad</em> in a category \(\newcommand{\CC}{\mathcal C} \CC\) is a <em>monoid object</em> in the <em>monoidal category</em> of endofunctors of \(\CC\). <span class="p_qed">□</span>
 
 </p>
@@ -124,332 +124,382 @@ We introduce the last two later.</li>
 
 </p>
 <p>Two claims: that \(\End(\CC)\) can itself be given a structure of not just a category, but of what&rsquo;s called a <em>monoidal category</em>, so \(\End(\CC)\) is the &ldquo;monoidal category of endofunctors of \(C\).&rdquo; First, we define a monoidal category.</p>
-<h2 id="monoidal-categories">Monoidal Categories</h2>
-<p><strong><u>Definition</u> (Product category).</strong> Let \(\CC,\DD\) be categories. The <em>product category</em> \(\CC\times\DD\) is similar to the notion of a Cartesian product of sets.</p>
-<ul>
-<li>The objects of \(\CC\times\DD\) are pairs of objects \((A,B)\) with \(A\in\Ob(\CC)\) and \(B\in\Ob(\DD)\), i.e. \(\Ob(\CC\times\DD)=\Ob(\CC)\times\Ob(\DD)\), where the \(\times\) on the right hand side is the Cartesian product of sets.</li>
-<li>A morphism from \((A,B)\in \Ob(\CC\times\DD)\) to \((A',B')\in \Ob(\CC\times\DD)\) is a pair, consisting of a morphism in \(\CC\) from \(A\) to \(A'\) and a morphism in \(\DD\) from \(B\) to \(B'\). Therefore, the hom-set in the product category is: \(\Hom_{\CC\times\DD}((A,B),(A',B')) = \Hom_{\CC}(A,A') \times \Hom_{\DD}(B,B')\); again, the right hand side uses the Cartesian product.</li>
-<li>The composition of two morphisms \((f,g)\) and \((f',g')\) is given by pairwise composition of morphisms in categories \(\CC\) and \(\DD\): \((f,g)\circ(f',g')=(f\circ_\CC f', g\circ_\DD g')\).</li>
-<li>The identity morphism associated with the object \((A,B)\in\Ob(\CC\times\DD)\) is the pair \(\id_A,\id_B\), which are the identity morphisms in the respective categories \(\CC\) and \(\DD\).</li>
-</ul>
-<p>In short: the objects of \(\CC\times\DD\) is the Cartesian product of the objects of both categories, and morphisms are defined naturally as pairs. <span class="p_qed">□</span>
+<!-- ## Monoidal Categories -->
+<!---->
+<!-- **<u>Definition</u> (Product category).** Let \(\CC,\DD\) be categories. The *product category* \(\CC\times\DD\) is similar to the notion of a Cartesian product of sets. -->
+<!-- - The objects of \(\CC\times\DD\) are pairs of objects \((A,B)\) with \(A\in\Ob(\CC)\) and \(B\in\Ob(\DD)\), i.e. \(\Ob(\CC\times\DD)=\Ob(\CC)\times\Ob(\DD)\), where the \(\times\) on the right hand side is the Cartesian product of sets. -->
+<!-- - A morphism from \((A,B)\in \Ob(\CC\times\DD)\) to \((A',B')\in \Ob(\CC\times\DD)\) is a pair, consisting of a morphism in \(\CC\) from \(A\) to \(A'\) and a morphism in \(\DD\) from \(B\) to \(B'\). Therefore, the hom-set in the product category is: \(\Hom_{\CC\times\DD}((A,B),(A',B')) = \Hom_{\CC}(A,A') \times \Hom_{\DD}(B,B')\); again, the right hand side uses the Cartesian product. -->
+<!-- - The composition of two morphisms \((f,g)\) and \((f',g')\) is given by pairwise composition of morphisms in categories \(\CC\) and \(\DD\): \((f,g)\circ(f',g')=(f\circ_\CC f', g\circ_\DD g')\). -->
+<!-- - The identity morphism associated with the object \((A,B)\in\Ob(\CC\times\DD)\) is the pair \(\id_A,\id_B\), which are the identity morphisms in the respective categories \(\CC\) and \(\DD\). -->
+<!---->
+<!-- In short: the objects of \(\CC\times\DD\) is the Cartesian product of the objects of both categories, and morphisms are defined naturally as pairs. <span class="p_qed">□</span>
 
-</p>
-<p><strong><u>Definition</u> (Bifunctor).</strong> A <em>bifunctor</em> is a functor whose domain is a product category \(\CC\times\CC\), where \(\CC\) is a category. A bifunctor \(\Phi:\CC\times\CC\to\CC\) sends pairs of objects \(A,B\in\Ob(\CC)\) (alternatively, an object in the product category \(\CC\times\CC\)) to an object \(\Phi(A,B)\in\Ob(\CC)\), and pairs of morphisms \(f:A\to A', g:B\to B'\) to a morphism:
-</p>
-\[
-    \Phi(f,g):\Phi(A,B)\to\Phi(A',B').
-\]<p>
-Let \(A,A',\overline A,B,B',\overline B\in\Ob(\CC)\) be objects, and let the following be morphisms:
-\begin{alignat*}{2}
-f&amp;:A\to A&rsquo; &amp;\qquad
-g&amp;:B\to B&rsquo;  \\
-f&rsquo;&amp;:A&rsquo;\to\overline A &amp;\qquad
-g&rsquo;&amp;:B&rsquo;\to\overline B
-\end{alignat*}
-\(\Phi\) satisfies the following laws:</p>
-<ul>
-<li>Let \(\id_A:A\to A\) and \(\id_B:B\to B\) be the identity morphisms. Then \(\Phi(\id_A,\id_B)=\id_{\Phi(A,B)}\).</li>
-<li>\(\Phi\left(f\circ f', g\circ g'\right)=\Phi(f,g)\circ\Phi(f',g')\). <span class="ul_qed">□</span>
+ -->
+<!---->
+<!-- **<u>Definition</u> (Bifunctor).** A *bifunctor* is a functor whose domain is a product category \(\CC\times\CC\), where \(\CC\) is a category. A bifunctor \(\Phi:\CC\times\CC\to\CC\) sends pairs of objects \(A,B\in\Ob(\CC)\) (alternatively, an object in the product category \(\CC\times\CC\)) to an object \(\Phi(A,B)\in\Ob(\CC)\), and pairs of morphisms \(f:A\to A', g:B\to B'\) to a morphism: -->
+<!-- \[ -->
+<!--     \Phi(f,g):\Phi(A,B)\to\Phi(A',B'). -->
+<!-- \] -->
+<!-- Let \(A,A',\overline A,B,B',\overline B\in\Ob(\CC)\) be objects, and let the following be morphisms: -->
+<!-- \begin{alignat*}{2} -->
+<!--     f&:A\to A' &\qquad -->
+<!--     g&:B\to B'  \\\\ -->
+<!--     f'&:A'\to\overline A &\qquad -->
+<!--     g'&:B'\to\overline B -->
+<!-- \end{alignat*} -->
+<!-- \(\Phi\) satisfies the following laws: -->
+<!-- - Let \(\id_A:A\to A\) and \(\id_B:B\to B\) be the identity morphisms. Then \(\Phi(\id_A,\id_B)=\id_{\Phi(A,B)}\). -->
+<!-- - \(\Phi\left(f\circ f', g\circ g'\right)=\Phi(f,g)\circ\Phi(f',g')\). <span class="ul_qed">□</span>
 
-</li>
-</ul>
-<p>This definition is motivated by the fact that we want a functor from a product category \(\CC\times\CC\). Objects, morphisms and identity morphisms in a product category are all pairs, and composition is defined as componentwise composition in \(\CC\). The requirements above are equivalent to the identity and composition axioms of a regular functor applied on pairs of objects and morphisms in \(\CC\times\CC\).</p>
-<p><strong><u>Definition</u> (Monoidal category).</strong> A <em>monoidal category</em> is a category \(\CC\) together with the following to be defined:</p>
-<ul>
-<li>A bifunctor \(\otimes:\CC\times\CC\to\CC\) called the <em>tensor product</em>.</li>
-<li>A <em>unit object</em> \(I\in\Ob(\CC)\).</li>
-<li>&ldquo;Associativity&rdquo;: let \(X,Y,Z\in\Ob(\CC)\). By definition of the tensor product, \((X\otimes Y)\otimes Z\) and \(X\otimes(Y\otimes Z)\) are both objects in \(\CC\). The requirement here is that they are isomorphic. More specifically, to define a monoidal category, we must define a natural isomorphism (invertible morphism in \(\CC\)) between these for all \(X,Y,Z\). This isomorphism is called the <em>associator</em>: \(\alpha_{X,Y,Z}\) is an isomorphism such that \(\alpha_{X,Y,Z}:(X\otimes Y)\otimes Z \xrightarrow{\sim} X\otimes(Y\otimes Z)\).</li>
-<li>For each object \(X\in\Ob(\CC)\), we must define a <em>left unitor</em> \(L_X\) and a <em>right unitor</em> \(R_X\), which are natural isomorphisms: \(L_X:I\otimes X\xrightarrow{\sim} X\) and \(R_X:X\otimes I\xrightarrow{\sim} X\).</li>
-</ul>
-<p>And also, the associator and unitor natural maps need to make the following diagrams commute below. For all \(W,X,Y,Z\in\Ob(\CC)\):
-</p>
-\[\begin{CD}
-((W\otimes X)\otimes Y)\otimes Z @>{\alpha_{W\otimes X,Y,Z}}>> (W\otimes X)\otimes(Y\otimes Z) \\
-@V{\alpha_{W,X,Y}\otimes\mathrm{id}_Z}VV @VV{\alpha_{W,X,Y\otimes Z}}V \\
-(W\otimes(X\otimes Y))\otimes Z @. W\otimes(X\otimes(Y\otimes Z)) \\
-@V{\alpha_{W,X\otimes Y,Z}}VV @| \\
-W\otimes((X\otimes Y)\otimes Z) @>>{\mathrm{id}_W\otimes\alpha_{X,Y,Z}}> W\otimes(X\otimes(Y\otimes Z))
-\end{CD}\]<p>
-This is called the <em>pentagon axiom</em>, and it says that the two ways of reparenthesizing \(((W\otimes X)\otimes Y)\otimes Y\) result in the same object in \(W\otimes(X\otimes (Y\otimes Z))\). The other constraint is called the <em>triangle axiom</em>:
-</p>
-\[
-\begin{CD}
-(X\otimes I)\otimes Y @>{\alpha_{X,I,Y}}>> X\otimes(I\otimes Y) \\
-@V{R_X\otimes\mathrm{id}_Y}VV @VV{\mathrm{id}_X\otimes L_Y}V \\
-X\otimes Y @= X\otimes Y
-\end{CD}
-\]<p>
-Similiarly, this says that you can eliminate the unit object \(I\) directly with the unitor, or you can reparenthesize \((X\otimes I)\otimes Y\) with the associator and then eliminate the identity. Both must give the same outcome.<span class="p_qed">□</span>
+ -->
+<!---->
+<!-- This definition is motivated by the fact that we want a functor from a product category \(\CC\times\CC\). Objects, morphisms and identity morphisms in a product category are all pairs, and composition is defined as componentwise composition in \(\CC\). The requirements above are equivalent to the identity and composition axioms of a regular functor applied on pairs of objects and morphisms in \(\CC\times\CC\). -->
+<!---->
+<!-- **<u>Definition</u> (Monoidal category).** A *monoidal category* is a category \(\CC\) together with the following to be defined: -->
+<!-- - A bifunctor \(\otimes:\CC\times\CC\to\CC\) called the *tensor product*.  -->
+<!-- - A *unit object* \(I\in\Ob(\CC)\). -->
+<!-- - "Associativity": let \(X,Y,Z\in\Ob(\CC)\). By definition of the tensor product, \((X\otimes Y)\otimes Z\) and \(X\otimes(Y\otimes Z)\) are both objects in \(\CC\). The requirement here is that they are isomorphic. More specifically, to define a monoidal category, we must define a natural isomorphism (invertible morphism in \(\CC\)) between these for all \(X,Y,Z\). This isomorphism is called the *associator*: \(\alpha_{X,Y,Z}\) is an isomorphism such that \(\alpha_{X,Y,Z}:(X\otimes Y)\otimes Z \xrightarrow{\sim} X\otimes(Y\otimes Z)\).  -->
+<!-- - For each object \(X\in\Ob(\CC)\), we must define a *left unitor* \(L_X\) and a *right unitor* \(R_X\), which are natural isomorphisms: \(L_X:I\otimes X\xrightarrow{\sim} X\) and \(R_X:X\otimes I\xrightarrow{\sim} X\). -->
+<!---->
+<!-- And also, the associator and unitor natural maps need to make the following diagrams commute below. For all \(W,X,Y,Z\in\Ob(\CC)\): -->
+<!-- \[\begin{CD} -->
+<!-- ((W\otimes X)\otimes Y)\otimes Z @>{\alpha_{W\otimes X,Y,Z}}>> (W\otimes X)\otimes(Y\otimes Z) \\ -->
+<!-- @V{\alpha_{W,X,Y}\otimes\mathrm{id}_Z}VV @VV{\alpha_{W,X,Y\otimes Z}}V \\ -->
+<!-- (W\otimes(X\otimes Y))\otimes Z @. W\otimes(X\otimes(Y\otimes Z)) \\ -->
+<!-- @V{\alpha_{W,X\otimes Y,Z}}VV @| \\ -->
+<!-- W\otimes((X\otimes Y)\otimes Z) @>>{\mathrm{id}_W\otimes\alpha_{X,Y,Z}}> W\otimes(X\otimes(Y\otimes Z)) -->
+<!-- \end{CD}\] -->
+<!-- This is called the *pentagon axiom*, and it says that the two ways of reparenthesizing \(((W\otimes X)\otimes Y)\otimes Y\) result in the same object in \(W\otimes(X\otimes (Y\otimes Z))\). The other constraint is called the *triangle axiom*: -->
+<!-- \[ -->
+<!-- \begin{CD} -->
+<!-- (X\otimes I)\otimes Y @>{\alpha_{X,I,Y}}>> X\otimes(I\otimes Y) \\ -->
+<!-- @V{R_X\otimes\mathrm{id}_Y}VV @VV{\mathrm{id}_X\otimes L_Y}V \\ -->
+<!-- X\otimes Y @= X\otimes Y -->
+<!-- \end{CD} -->
+<!-- \] -->
+<!-- Similiarly, this says that you can eliminate the unit object \(I\) directly with the unitor, or you can reparenthesize \((X\otimes I)\otimes Y\) with the associator and then eliminate the identity. Both must give the same outcome.<span class="p_qed">□</span>
 
-</p>
-<p>Note that some of the properties above are about &ldquo;natural isomorphisms.&rdquo; They are not equal! For example, the category of sets, with the bifunctor being the Cartesian product, is a monoidal category.<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup> If \(X,Y,Z\) are sets, \((X\times Y)\times Z\) contain elements of the form \(((x,y), z)\), but \(X\times(Y\times Z)\) contains \((x,(y,z))\). They are not equal. But, there is a natural (and very obvious) isomorphism \((X\times Y)\times Z\xrightarrow{\sim} X\times (Y\times Z)\): the associator would be \(\alpha_{X,Y,Z}: ((x,y),z) \mapsto (x,(y,z)) \). But, since we are interested in structure, being isomorphic means they have the same structure and the two collections are &ldquo;the same&rdquo; up to renaming the elements, so they are good as equal.</p>
-<p>Ok, this is quite a complicated definition. It may be helpful to look at some examples below.</p>
-<details open>
-<summary>Example: Tensor product of vector spaces makes \(\Vect_k\) a monoidal category</summary>
-<p>Recall \(\Vect_k\), the category of finite-dimensional vector spaces over a field \(k\), and the ordinary tensor product of vector spaces. I claim that the tensor product on vector spaces gives \(\Vect_k\) the structure of a monoidal category.</p>
-<h4 id="define-tensor-product-of-objectsvector-spaces">Define tensor product of objects/vector spaces</h4>
-<p>There are a number of equivalent definitions of the tensor product \(V\otimes W\) of two vector spaces \(V,W\in\Vect_k\), but we focus on these two:</p>
-<ol>
-<li>Let \(v_1,\ldots,v_m\) be a basis for \(V\) and let \(w_1,\ldots,w_n\) be a basis for \(W\). The tensor product \(V\otimes W\) is the vector space with basis \(v_i\otimes w_j\) for all \(1\leq i\leq m,1\leq j\leq n\). If \(v=\sum_{i=1}a_iv_i\in V\) and \(w=\sum_{j=1}b_jw_j\in W\) (linear combination of basis vectors), then we define a pure tensor \(v\otimes w\) as:
+ -->
+<!---->
+<!-- Note that some of the properties above are about "natural isomorphisms." They are not equal! For example, the category of sets, with the bifunctor being the Cartesian product, is a monoidal category.[^trust] If \(X,Y,Z\) are sets, \((X\times Y)\times Z\) contain elements of the form \(((x,y), z)\), but \(X\times(Y\times Z)\) contains \((x,(y,z))\). They are not equal. But, there is a natural (and very obvious) isomorphism \((X\times Y)\times Z\xrightarrow{\sim} X\times (Y\times Z)\): the associator would be \(\alpha_{X,Y,Z}: ((x,y),z) \mapsto (x,(y,z)) \). But, since we are interested in structure, being isomorphic means they have the same structure and the two collections are "the same" up to renaming the elements, so they are good as equal. -->
+<!-- [^trust]: trust me bro -->
+<!---->
+<!-- Ok, this is quite a complicated definition. It may be helpful to look at some examples below. -->
+<!---->
+<!-- <details open> -->
+<!-- <summary>Example: Tensor product of vector spaces makes \(\Vect_k\) a monoidal category</summary> -->
+<!---->
+<!-- Recall \(\Vect_k\), the category of finite-dimensional vector spaces over a field \(k\), and the ordinary tensor product of vector spaces. I claim that the tensor product on vector spaces gives \(\Vect_k\) the structure of a monoidal category.  -->
+<!---->
+<!-- #### Define tensor product of objects/vector spaces -->
+<!---->
+<!-- There are a number of equivalent definitions of the tensor product \(V\otimes W\) of two vector spaces \(V,W\in\Vect_k\), but we focus on these two: -->
+<!-- 1. Let \(v_1,\ldots,v_m\) be a basis for \(V\) and let \(w_1,\ldots,w_n\) be a basis for \(W\). The tensor product \(V\otimes W\) is the vector space with basis \(v_i\otimes w_j\) for all \(1\leq i\leq m,1\leq j\leq n\). If \(v=\sum_{i=1}a_iv_i\in V\) and \(w=\sum_{j=1}b_jw_j\in W\) (linear combination of basis vectors), then we define a pure tensor \(v\otimes w\) as: -->
+<!-- \[ v\otimes w=\left(\sum_{i=1}^{m}a_iv_i\right)\otimes\left(\sum_{j=1}^{n}b_jw_j\right)=\sum_{i=1}^{m}\sum_{j=1}^{n} a_i b_j (v_i\otimes w_j) \] -->
+<!-- Not all elements of \(V\otimes W\) are pure tensors, but all are linear combinations of pure tensors, by definition of span. The rank of an element of \(V\otimes W\) is the smallest \(\ell\) such that it can be expressed as the sum of \(\ell\) pure tensors. -->
+<!---->
+<!-- Notice that this definition of a pure tensor makes the tensor product *bilinear*. That is, if \(v,v'\in V\), \(w,w'\in W\) and \(\lambda\in k\) is a scalar (in the underlying field \(k\)), then: -->
+<!-- \begin{align*} -->
+<!--     &\left\\{\begin{aligned} -->
+<!--         (v+v')\otimes w -->
+<!--         &=v\otimes w+v'\otimes w \\\\ -->
+<!--         v\otimes(w+w') -->
+<!--         &=v\otimes w+v\otimes w' \\\\ -->
+<!--         (\lambda v)\otimes w -->
+<!--         &=\lambda(v\otimes w) \\\\ -->
+<!--         v\otimes (\lambda w) -->
+<!--         &=\lambda(v\otimes w) -->
+<!--     \end{aligned}\right. \\\\ -->
+<!--     \iff -->
+<!--     {}&\left\\{\begin{aligned} -->
+<!--         (v+v')\otimes w -->
+<!--         -v\otimes w-v'\otimes w &= 0\\\\ -->
+<!--         v\otimes(w+w') -->
+<!--         -v\otimes w-v\otimes w' &= 0\\\\ -->
+<!--         (\lambda v)\otimes w -->
+<!--         -\lambda(v\otimes w) &= 0\\\\ -->
+<!--         v\otimes (\lambda w) -->
+<!--         -\lambda(v\otimes w) &= 0 -->
+<!--     \end{aligned}\right. -->
+<!-- \end{align*} -->
+<!-- Notice that the right hand side of \(\iff\) above give the *relations* that the vector space \(V\otimes W\) must satisfy. This gives rise to our second definition. -->
+<!---->
+<!-- 2. Let \(U\) be a vector spaced spanned by the set \(\{ v\otimes w \mid v\in V,w\in W \}\), i.e. \(U\) is the vector space consisting of *all* linear combination of all symbols \(v\otimes w\). Then, let \(U_0\) be the vector space spanned by the relations the tensor product satisfies (i.e. \((v+v')\otimes w-v\otimes w-v'\otimes w\) and other expressions above), for all \(v\in V\) and \(w\in W\). Then, by the properties of a quotient vector space, \(U/U_0\) will satisfy all the relations we want, so we define \(V\otimes W=U/U_0\). -->
+<!-- \[ -->
+<!--     U_0=\operatorname{span} \left\{\left.\begin{gathered} -->
+<!--         (v+v')\otimes w -->
+<!--         -v\otimes w-v'\otimes w \\ -->
+<!--         v\otimes(w+w') -->
+<!--         -v\otimes w-v\otimes w' \\ -->
+<!--         (\lambda v)\otimes w -->
+<!--         -\lambda(v\otimes w) \\ -->
+<!--         v\otimes (\lambda w) -->
+<!--         -\lambda(v\otimes w) -->
+<!--     \end{gathered} -->
+<!--     \right| \begin{gathered} -->
+<!--         v\in V \\ w\in W \\ \lambda\in k -->
+<!--     \end{gathered}\right\} -->
+<!-- \] -->
+<!---->
+<!-- We are going to see that the category of vector spaces \(\Vect_k\) can be given the structure of a monoidal category with the tensor product as the bifunctor. A bifunctor must associate to each pair of objects \(V,W\in\Ob(\Vect_k)\) (the objects of the category \(\Vect_k\) are vector spaces) another object/vector space. The tensor product does so my mapping the pair \((V,W)\) with \(V,W\in\Ob(\Vect_k)\) to the vector space \(V\otimes W\).  -->
+<!---->
+<!-- #### Define tensor product of morphisms/linear maps -->
+<!---->
+<!-- But a bifunctor must also map pairs of morphisms (in \(\Vect_k\), this would be pairs of linear maps) to another morphism/linear map. Specifically, let \(V,V',W,W'\in\Ob(\Vect_k)\) be vector spaces, and let \(T\in\Hom(V,V')=\LL(V,V')\) and \(S\in\Hom(W,W')=\LL(V,V')\) be morphisms/linear maps. In order for \(\otimes\) to be a bifunctor, we want \(T\otimes S\) to be a morphism from \(V\otimes W\) to \(V'\otimes W'\). There is a natural way to define this: define the tensor product of linear maps as \(T\otimes S:v\otimes w\mapsto T(v)\otimes S(w)\in V'\otimes W'\). -->
+<!---->
+<!-- There are a few concerns with this definition. First, a pure tensor might have multiple names, and the map is only well-defined if all such names map to the same output. For example, \(v\otimes 2w=2v\otimes w\), and we want \(T(v)\otimes S(2w)=T(2v)\otimes S(w)\). -->
+<!---->
+<!-- How do we ensure this is the case? Notice that \(T\otimes S:V\otimes W \to V'\otimes W'\). Instead, we define a new linear map \(\phi:U\to V'\otimes W'\) (recalling that \(V\otimes W=U/U_0\)), and like \(T\otimes S\) this new map is given by \(\phi(v\otimes w)=T(v)\otimes S(w)\). Recall that \(U\) is the space with basis all objects \(v\otimes w\) for all \(v\) and \(w\), the definition of \(\phi\) previously is really a definition of the linear map \(\phi\) on the basis vectors, the \(v\otimes w\)'s. -->
+<!---->
+<!-- We want \(\phi\) to satisfy the following condition: let \(v_1\otimes w_1, v_2\otimes w_2 \in U\). If these are the same in the quotient space \(U/U_0\) (i.e. they both belong to the same coset[^coset] of \(U_0\)), then they are different names for the same pure tensor in \(V\otimes W\). Then, we should have: -->
+<!-- \[ -->
+<!--     \phi(v_1\otimes w_1)=\phi(v_2\otimes w_2) -->
+<!--     \iff -->
+<!--     \phi(v_1\otimes w_1)-\phi(v_2\otimes w_2)=0 -->
+<!-- \] -->
+<!-- We defined \(\phi\) to be a linear map \(U\to V'\otimes W'\), so by linearity: -->
+<!-- \[ -->
+<!--     \phi(v_1\otimes w_1)=\phi(v_2\otimes w_2) -->
+<!--     \iff -->
+<!--     \phi(v_1\otimes w_1-v_2\otimes w_2)=0 -->
+<!-- \] -->
+<!---->
+<!-- If \(v_1\otimes w_1=v_2\otimes w_2\) in the quotient space \(U/U_0\), then (proven in footnote) \(v_1\otimes w_1-v_2\otimes w_2\in U_0\). To prove the above statement, it suffices to show that \(\phi(u)=0\) for all \(u\in U_0\). By linearity of \(\phi\), \(\phi(u)=0\) for all \(u\) if \(\phi\) maps each basis vector/relation of \(U_0\) to \(0\). For example, for the relation \((v+v')\otimes w-v\otimes w-v'\otimes w\): -->
+<!-- \begin{align*} -->
+<!--     \phi(\ldots) -->
+<!--     &=\phi((v+v')\otimes w)-\phi(v\otimes w)-\phi(v'\otimes w) \\\\ -->
+<!--     &=T(v+v')\otimes S(w)- T(v)\otimes S(w)- T(v')\otimes S(w) \\\\ -->
+<!--     &=(T(v)+T(v'))\otimes S(w)-T(v)\otimes S(w)-T(v')\otimes S(w) \\\\ -->
+<!--     &=T(v)\otimes S(w)+T(v')\otimes S(w)-T(v)\otimes S(w)-T(v')\otimes S(w) \\\\ -->
+<!--     &=0 -->
+<!-- \end{align*} -->
+<!-- Note \(v,v'\in V, w,w'\in W\). Likewise for the other 3 relations spanning \(U_0\). -->
+<!---->
+<!-- Ok, so we see that the definition of the linear map \(T\otimes S\) as \(v\otimes w\mapsto T(v)\otimes S(w)\) is well-defined. Note \(v\otimes w\in V\otimes W\) and \(T(v)\in V',S(w)\in W'\) so their tensor product is in \(V'\otimes W'\). Thus \(T\otimes S\) is a morphism \(V\otimes W\to V'\otimes W'\). Therefore, the tensor product \(\otimes\) also maps pairs of morphisms to morphisms. -->
+<!---->
+<!-- To summarize so far, the tensor product of vector spaces \(\otimes\) sends a pair of vector spaces \(V,W\in\Ob(\Vect_k)\) to another vector space \(V\otimes W\in\Ob(\Vect_k)\). And it maps pairs of morphisms/linear map \(T:V\to V'\) and \(S:W\to W'\) to a morphism/linear map \(T\otimes S : V\otimes W \to V'\otimes W'\). The tensor product on morphisms is given by: -->
+<!-- \[ -->
+<!--     (T\otimes S)(v\otimes w)=T(v)\otimes S(w) -->
+<!-- \] -->
+<!-- Now, we check that the tensor product \(\otimes\) satisfies the other requirements of a (bi)functor. Let \(V,W\in\Ob(\Vect_k)\). -->
+<!---->
+<!-- #### Check bifunctoriality -->
+<!---->
+<!-- Let \(\id_V:V\to V\) and \(\id_W:W\to W\) be the identity maps on \(V\) and \(W\), so that \(\id_V(v)=v\) and \(\id_W(w)=w\). Their tensor product is: -->
+<!-- \[ -->
+<!--     (\id_V\otimes\id_W)(v\otimes w) -->
+<!--     =\id_V(v)\otimes\id_W(w) -->
+<!--     =v\otimes w -->
+<!--     =\id_{V\otimes W}(v\otimes w) -->
+<!-- \] -->
+<!-- If this holds for all pure tensors \(v\otimes w\), and all elements of \(V\otimes W\) are sums of pure tensors, we have \(id_{V\otimes W}(x)=(\id_V\otimes\id_W)(x)\) for all \(x\in V\otimes W\), so \(id_{V\otimes W}=\id_V\otimes\id_W\) and the tensor product preserves identities. -->
+<!---->
+<!-- A bifunctor must also preserve function composition. Let \(V,V',\overline V,W,W',\overline W\in\Ob(\Vect_k)\) be vector spaces. Let: -->
+<!-- \begin{alignat*}{2} -->
+<!--     T&:V\to V' &\qquad -->
+<!--     S&:W\to W'  \\\\ -->
+<!--     T'&:V'\to\overline V &\qquad -->
+<!--     S'&:W'\to\overline W  -->
+<!-- \end{alignat*} -->
+<!-- be morphisms/linear maps. Composition by regular function composition gives: -->
+<!-- \[ -->
+<!--     T'\circ T:V\to\overline V -->
+<!--     \qquad -->
+<!--     S'\circ S:W\to\overline W -->
+<!-- \] -->
+<!-- The tensor product of \(T'\circ T\) and \(S'\circ S\) is a morphism \((T'\circ T) \otimes (S'\circ S):V\otimes W \to \overline V \otimes \overline W\). -->
+<!---->
+<!-- The tensor product on morphisms on \(T,S,T',S'\) gives: -->
+<!-- \begin{align*} -->
+<!--     T\otimes S&:V\otimes W \to V'\otimes W' \\\\ -->
+<!--     T'\otimes S'&:V'\otimes W' \to \overline V\otimes \overline W -->
+<!-- \end{align*} -->
+<!-- These can be composed. The tensor product \(\otimes\) preserves function composition if: \((T'\otimes S')\circ(T\otimes S) = (T'\circ T) \otimes (S'\circ S)\). Note that their domains are both \(V\otimes W\) and their codomains are \(\overline V \otimes\overline W\). Check that their outputs are equal for all pure tensors \(v\otimes w\in V\otimes W\): -->
+<!-- \begin{align*} -->
+<!--     \left((T'\otimes S')\circ(T\otimes S)\right)(v\otimes w) -->
+<!--     &=(T'\otimes S')((T\otimes S)(v\otimes w)) \\\\ -->
+<!--     &=(T'\otimes S')(T(v)\otimes S(w)) \\\\ -->
+<!--     &=T'(T(v))\otimes S'(S(w)) \\\\ \\\\ -->
+<!--     \left((T'\circ T) \otimes (S'\circ S)\right)(v\otimes w) -->
+<!--     &=(T'\circ T)(v)\otimes (S'\circ S)(w) \\\\ -->
+<!--     &=T'(T(v))\otimes S'(S(w)) -->
+<!-- \end{align*} -->
+<!-- (Follows from the definition \((T\otimes S)(v\otimes w)=T(v)\otimes S(w)\).) Since this holds for all pure tensors it holds for all elements of \(V\otimes W\). Thus \((T'\otimes S')\circ(T\otimes S) = (T'\circ T) \otimes (S'\circ S)\) and the tensor product of vector spaces preserves composition. -->
+<!---->
+<!-- #### Define unit object -->
+<!---->
+<!-- The unit object is the underlying field \(k\in\Ob(\Vect_k)\) (the underlying field can always be viewed as a 1-dimensional vector space). \(k\otimes V\) and \(V\otimes k\) are both naturally isomorphic to \(V\). To see this, let \(v_1,v_2,\ldots,v_n\) be a basis for the vector space \(V\). Any nonzero element \(a\in k\) is a basis for \(k\) (\(\operatorname{span}(a)\) is all scalar multiples of \(a\) by any scalar in \(k\), so the span is all of \(k\)). We notice that \(V\otimes k \cong k\otimes V\cong V\).[^tensorisom] Specifically we have the left and right unitors \(L_V:k\otimes V\xrightarrow{\sim} V\) and \(R_V:V\otimes k\xrightarrow{\sim} V\): -->
+<!-- \begin{align*} -->
+<!--     L_V: a\otimes v &\mapsto av \\\\ -->
+<!--     R_V: v\otimes a &\mapsto av -->
+<!-- \end{align*} -->
+<!-- where \(a\in k, v\in V\) and \(av\) is by scalar multiplication. -->
+<!---->
+<!-- [^tensorisom]: \(V\otimes k\) has basis \(\{ v_i\otimes a \mid 1\leq i\leq n \}\) and \(k\otimes V\) has basis \(\{ a\otimes v_i \mid 1\leq i\leq n \}\), with \(a\in k, a\neq 0\) (so that \(a\) is a basis for \(k\) viewed as a vector space). Both have exactly \(n=\dim V\) basis vectors, so \(\dim V=\dim(V\otimes k)=\dim(k\otimes V)\). Since all are vector spaces over a field \(k\), and all vector spaces of the same dimension over the same field are isomorphic, the statement above is true. -->
+<!---->
+<!-- #### Define associator and unitors -->
+<!---->
+<!-- Let \(U,V,W\) be vector spaces over \(k\). We define the associator \(\alpha_{U,V,W}: (U\otimes V)\otimes W \xrightarrow{\sim} U\otimes(V\otimes W)\) naturally. Let \(u\in U,v\in V,w\in W\): -->
+<!-- \[ -->
+<!--     \alpha_{U,V,W}: (u\otimes v)\otimes w \mapsto u\otimes(v\otimes w) -->
+<!-- \] -->
+<!-- It's fairly obvious that the associator and unitors are injective: only \((0\otimes 0)\otimes 0\) maps to zero in \(u\otimes(v\otimes w)\), and likewise for the unitors if \(av=0\) then \(a=0\) or \(v=0\), so the tensor product \(a\otimes v=0\), and all kernels are trivial. Likewise they are both surjective by choosing the appropriate inputs. -->
+<!---->
+<!-- The associator reparenthesizes any expression as "expected," so it ought to satisfy the pentagon axiom. Likewise the unitors are such that we can swap any scalar/element of the unit object \(k\) as expected, so it satisfies the triangle axiom. Full proof: ask a toddler on the street. Therefore we see \(\Vect_k\) can be given the structure of a monoidal category. <span class="p_qed">□</span>
 
-\[ v\otimes w=\left(\sum_{i=1}^{m}a_iv_i\right)\otimes\left(\sum_{j=1}^{n}b_jw_j\right)=\sum_{i=1}^{m}\sum_{j=1}^{n} a_i b_j (v_i\otimes w_j) \]
-Not all elements of \(V\otimes W\) are pure tensors, but all are linear combinations of pure tensors, by definition of span. The rank of an element of \(V\otimes W\) is the smallest \(\ell\) such that it can be expressed as the sum of \(\ell\) pure tensors.</li>
-</ol>
-<p>Notice that this definition of a pure tensor makes the tensor product <em>bilinear</em>. That is, if \(v,v'\in V\), \(w,w'\in W\) and \(\lambda\in k\) is a scalar (in the underlying field \(k\)), then:
-\begin{align*}
-&amp;\left\{\begin{aligned}
-(v+v&rsquo;)\otimes w
-&amp;=v\otimes w+v&rsquo;\otimes w \\
-v\otimes(w+w&rsquo;)
-&amp;=v\otimes w+v\otimes w&rsquo; \\
-(\lambda v)\otimes w
-&amp;=\lambda(v\otimes w) \\
-v\otimes (\lambda w)
-&amp;=\lambda(v\otimes w)
-\end{aligned}\right. \\
-\iff
-{}&amp;\left\{\begin{aligned}
-(v+v&rsquo;)\otimes w
--v\otimes w-v&rsquo;\otimes w &amp;= 0\\
-v\otimes(w+w&rsquo;)
--v\otimes w-v\otimes w&rsquo; &amp;= 0\\
-(\lambda v)\otimes w
--\lambda(v\otimes w) &amp;= 0\\
-v\otimes (\lambda w)
--\lambda(v\otimes w) &amp;= 0
-\end{aligned}\right.
-\end{align*}
-Notice that the right hand side of \(\iff\) above give the <em>relations</em> that the vector space \(V\otimes W\) must satisfy. This gives rise to our second definition.</p>
-<ol start="2">
-<li>Let \(U\) be a vector spaced spanned by the set \(\{ v\otimes w \mid v\in V,w\in W \}\), i.e. \(U\) is the vector space consisting of <em>all</em> linear combination of all symbols \(v\otimes w\). Then, let \(U_0\) be the vector space spanned by the relations the tensor product satisfies (i.e. \((v+v')\otimes w-v\otimes w-v'\otimes w\) and other expressions above), for all \(v\in V\) and \(w\in W\). Then, by the properties of a quotient vector space, \(U/U_0\) will satisfy all the relations we want, so we define \(V\otimes W=U/U_0\).
+ -->
+<!-- </details> -->
+<!---->
+<!-- [^coset]: The cosets of a subspace are parallel shifts of that subspace by a constant vector: if \(W\) is a subspace of \(V\), then for all \(v\in V\) we have a coset of \(W\): \(v+W=\{v+w \mid w\in W\}\). Two elements \(a,b\in U\) are in the same coset if and only if \(a+U_0\) and \(b+U_0\) the same coset. If \(a+U_0=b+U_0\), then for all \(r\in U_0\), there exists some \(r'\in U_0\) such that \(a+r=b+r_0 \implies a-b=r-r_0 \implies a-b\in U_0\). The converse is trivial. -->
+<!---->
+<!--     In \(U/U_0\), the cosets of \(U_0\) in the form \(a+U_0\) with \(a\in U\) is the subset of \(U\) that differ from \(a\) by an element of \(U_0\), i.e. \(a+U_0=\{a+u \mid u\in U_0\}\). Recall each of the relations used to define \(U_0\). We are saying that \(a+U_0\) is **the subset of \(V\) that equals \(a\) in \(V\otimes W=U/U_0\) by bilinearity**. For example, take \(a=(2v)\otimes (3w)\). Using the definition of the coset \(a+U_0\), and take: -->
+<!-- \[\begin{aligned} -->
+<!--     u -->
+<!--     &=\underbrace{-1}_{\in k}\cdot \underbrace{((2v)\otimes (3w)-3((2v)\otimes w))}_{=(2v)\otimes (\lambda w)-\lambda((2v)\otimes w)}+\underbrace{(-3)}_{\in k}\cdot\underbrace{((2v)\otimes w-2(v\otimes w))}_{=(\lambda v)\otimes w-\lambda(v\otimes w)} \\ -->
+<!--     &=\cancel{3((2v)\otimes w)}-(2v)\otimes (3w)+6(v\otimes w)-\cancel{3((2v)\otimes w)} \\ -->
+<!--     &=6(v\otimes w)-(2v)\otimes (3w) -->
+<!-- \end{aligned}\] -->
+<!-- In the first line note that \(u\) is the linear combination (with weights \(-1\) and \(-3\)) of two expressions in the basis of \(U_0\) defined before (specifically, the last two). \(a+u=6(v\otimes w)\), so therefore \(6(v\otimes w)\) and \((2v)\otimes (3w)\) are in the same coset and are therefore in fact the same in \(V\otimes W=U/U_0\). -->
+<!---->
+<!-- Returning to the set of endofunctors of a category, it turns out that \(\End(\CC)\) can be given the structure of a monoidal category. We introduce a definition that is useful to show this. -->
+<!---->
+<!-- ## Natural Transformations -->
+<!---->
+<!-- **<u>Definition</u> (Natural transformation).** A *natural transformation* is a morphism between two functors. Let \(\CC,\DD\) be categories, and let \(F,G:\CC\to\DD\) be functors. A natural transformation \(\alpha:F\Rightarrow G\)[^notation] is the assignment from every object \(x\in\Ob(\CC)\) to a morphism \(\alpha_x:F(x)\to G(x)\) (\(\alpha_x\) is called the *component* of \(\alpha\) at the object \(x\)) in \(\DD\) (since \(F,G\) are functors, \(F(x),G(x)\in\Ob(\DD)\)), such that for all objects \(x,y\in\Ob(\CC)\) and morphisms \(\phi:x\to y\) in \(\CC\), the following diagram commutes: -->
+<!-- \[ -->
+<!-- \begin{CD} -->
+<!-- F(x) @> F(\phi) >> F(y) \\ -->
+<!-- @V \alpha_x VV @VV \alpha_y V \\ -->
+<!-- G(x) @>> G(\phi) > G(y) -->
+<!-- \end{CD} -->
+<!-- \] -->
+<!-- [^notation]: (Not an exponent!) I think the notational convention here is to use \(\Rightarrow\) for natural transformations between functors, like \(\alpha\), but use \(\to\) for morphisms and functors. -->
+<!---->
+<!-- Note: \(F(x),F(y),G(x),G(y)\in\Ob(\DD)\), and \(\alpha_x,\alpha_y,F(\phi),G(\phi)\) are morphisms in \(\DD\). -->
+<!---->
+<!-- The diagram above commutes if and only if the following morphisms in \(\DD\) are equal: \(G(\phi)\circ \alpha_x\) and \(\alpha_y \circ F(\phi)\), and \(\circ\) is composition defined in \(\DD\). To put it simply, we require that \(\alpha\) makes the diagram commute in order for it to preserve the structure of categories \(\CC,\DD\) and that of its functors/morphisms. <span class="p_qed">□</span>
 
-\[
-    U_0=\operatorname{span} \left\{\left.\begin{gathered}
-        (v+v')\otimes w
-        -v\otimes w-v'\otimes w \\
-        v\otimes(w+w')
-        -v\otimes w-v\otimes w' \\
-        (\lambda v)\otimes w
-        -\lambda(v\otimes w) \\
-        v\otimes (\lambda w)
-        -\lambda(v\otimes w)
-    \end{gathered}
-    \right| \begin{gathered}
-        v\in V \\ w\in W \\ \lambda\in k
-    \end{gathered}\right\}
-\]</li>
-</ol>
-<p>We are going to see that the category of vector spaces \(\Vect_k\) can be given the structure of a monoidal category with the tensor product as the bifunctor. A bifunctor must associate to each pair of objects \(V,W\in\Ob(\Vect_k)\) (the objects of the category \(\Vect_k\) are vector spaces) another object/vector space. The tensor product does so my mapping the pair \((V,W)\) with \(V,W\in\Ob(\Vect_k)\) to the vector space \(V\otimes W\).</p>
-<h4 id="define-tensor-product-of-morphismslinear-maps">Define tensor product of morphisms/linear maps</h4>
-<p>But a bifunctor must also map pairs of morphisms (in \(\Vect_k\), this would be pairs of linear maps) to another morphism/linear map. Specifically, let \(V,V',W,W'\in\Ob(\Vect_k)\) be vector spaces, and let \(T\in\Hom(V,V')=\LL(V,V')\) and \(S\in\Hom(W,W')=\LL(V,V')\) be morphisms/linear maps. In order for \(\otimes\) to be a bifunctor, we want \(T\otimes S\) to be a morphism from \(V\otimes W\) to \(V'\otimes W'\). There is a natural way to define this: define the tensor product of linear maps as \(T\otimes S:v\otimes w\mapsto T(v)\otimes S(w)\in V'\otimes W'\).</p>
-<p>There are a few concerns with this definition. First, a pure tensor might have multiple names, and the map is only well-defined if all such names map to the same output. For example, \(v\otimes 2w=2v\otimes w\), and we want \(T(v)\otimes S(2w)=T(2v)\otimes S(w)\).</p>
-<p>How do we ensure this is the case? Notice that \(T\otimes S:V\otimes W \to V'\otimes W'\). Instead, we define a new linear map \(\phi:U\to V'\otimes W'\) (recalling that \(V\otimes W=U/U_0\)), and like \(T\otimes S\) this new map is given by \(\phi(v\otimes w)=T(v)\otimes S(w)\). Recall that \(U\) is the space with basis all objects \(v\otimes w\) for all \(v\) and \(w\), the definition of \(\phi\) previously is really a definition of the linear map \(\phi\) on the basis vectors, the \(v\otimes w\)&rsquo;s.</p>
-<p>We want \(\phi\) to satisfy the following condition: let \(v_1\otimes w_1, v_2\otimes w_2 \in U\). If these are the same in the quotient space \(U/U_0\) (i.e. they both belong to the same coset<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup> of \(U_0\)), then they are different names for the same pure tensor in \(V\otimes W\). Then, we should have:
-</p>
-\[
-    \phi(v_1\otimes w_1)=\phi(v_2\otimes w_2)
-    \iff
-    \phi(v_1\otimes w_1)-\phi(v_2\otimes w_2)=0
-\]<p>
-We defined \(\phi\) to be a linear map \(U\to V'\otimes W'\), so by linearity:
-</p>
-\[
-    \phi(v_1\otimes w_1)=\phi(v_2\otimes w_2)
-    \iff
-    \phi(v_1\otimes w_1-v_2\otimes w_2)=0
-\]<p>If \(v_1\otimes w_1=v_2\otimes w_2\) in the quotient space \(U/U_0\), then (proven in footnote) \(v_1\otimes w_1-v_2\otimes w_2\in U_0\). To prove the above statement, it suffices to show that \(\phi(u)=0\) for all \(u\in U_0\). By linearity of \(\phi\), \(\phi(u)=0\) for all \(u\) if \(\phi\) maps each basis vector/relation of \(U_0\) to \(0\). For example, for the relation \((v+v')\otimes w-v\otimes w-v'\otimes w\):
-\begin{align*}
-\phi(\ldots)
-&amp;=\phi((v+v&rsquo;)\otimes w)-\phi(v\otimes w)-\phi(v&rsquo;\otimes w) \\
-&amp;=T(v+v&rsquo;)\otimes S(w)- T(v)\otimes S(w)- T(v&rsquo;)\otimes S(w) \\
-&amp;=(T(v)+T(v&rsquo;))\otimes S(w)-T(v)\otimes S(w)-T(v&rsquo;)\otimes S(w) \\
-&amp;=T(v)\otimes S(w)+T(v&rsquo;)\otimes S(w)-T(v)\otimes S(w)-T(v&rsquo;)\otimes S(w) \\
-&amp;=0
-\end{align*}
-Note \(v,v'\in V, w,w'\in W\). Likewise for the other 3 relations spanning \(U_0\).</p>
-<p>Ok, so we see that the definition of the linear map \(T\otimes S\) as \(v\otimes w\mapsto T(v)\otimes S(w)\) is well-defined. Note \(v\otimes w\in V\otimes W\) and \(T(v)\in V',S(w)\in W'\) so their tensor product is in \(V'\otimes W'\). Thus \(T\otimes S\) is a morphism \(V\otimes W\to V'\otimes W'\). Therefore, the tensor product \(\otimes\) also maps pairs of morphisms to morphisms.</p>
-<p>To summarize so far, the tensor product of vector spaces \(\otimes\) sends a pair of vector spaces \(V,W\in\Ob(\Vect_k)\) to another vector space \(V\otimes W\in\Ob(\Vect_k)\). And it maps pairs of morphisms/linear map \(T:V\to V'\) and \(S:W\to W'\) to a morphism/linear map \(T\otimes S : V\otimes W \to V'\otimes W'\). The tensor product on morphisms is given by:
-</p>
-\[
-    (T\otimes S)(v\otimes w)=T(v)\otimes S(w)
-\]<p>
-Now, we check that the tensor product \(\otimes\) satisfies the other requirements of a (bi)functor. Let \(V,W\in\Ob(\Vect_k)\).</p>
-<h4 id="check-bifunctoriality">Check bifunctoriality</h4>
-<p>Let \(\id_V:V\to V\) and \(\id_W:W\to W\) be the identity maps on \(V\) and \(W\), so that \(\id_V(v)=v\) and \(\id_W(w)=w\). Their tensor product is:
-</p>
-\[
-    (\id_V\otimes\id_W)(v\otimes w)
-    =\id_V(v)\otimes\id_W(w)
-    =v\otimes w
-    =\id_{V\otimes W}(v\otimes w)
-\]<p>
-If this holds for all pure tensors \(v\otimes w\), and all elements of \(V\otimes W\) are sums of pure tensors, we have \(id_{V\otimes W}(x)=(\id_V\otimes\id_W)(x)\) for all \(x\in V\otimes W\), so \(id_{V\otimes W}=\id_V\otimes\id_W\) and the tensor product preserves identities.</p>
-<p>A bifunctor must also preserve function composition. Let \(V,V',\overline V,W,W',\overline W\in\Ob(\Vect_k)\) be vector spaces. Let:
-\begin{alignat*}{2}
-T&amp;:V\to V&rsquo; &amp;\qquad
-S&amp;:W\to W&rsquo;  \\
-T&rsquo;&amp;:V&rsquo;\to\overline V &amp;\qquad
-S&rsquo;&amp;:W&rsquo;\to\overline W
-\end{alignat*}
-be morphisms/linear maps. Composition by regular function composition gives:
-</p>
-\[
-    T'\circ T:V\to\overline V
-    \qquad
-    S'\circ S:W\to\overline W
-\]<p>
-The tensor product of \(T'\circ T\) and \(S'\circ S\) is a morphism \((T'\circ T) \otimes (S'\circ S):V\otimes W \to \overline V \otimes \overline W\).</p>
-<p>The tensor product on morphisms on \(T,S,T',S'\) gives:
-\begin{align*}
-T\otimes S&amp;:V\otimes W \to V&rsquo;\otimes W&rsquo; \\
-T&rsquo;\otimes S&rsquo;&amp;:V&rsquo;\otimes W&rsquo; \to \overline V\otimes \overline W
-\end{align*}
-These can be composed. The tensor product \(\otimes\) preserves function composition if: \((T'\otimes S')\circ(T\otimes S) = (T'\circ T) \otimes (S'\circ S)\). Note that their domains are both \(V\otimes W\) and their codomains are \(\overline V \otimes\overline W\). Check that their outputs are equal for all pure tensors \(v\otimes w\in V\otimes W\):
-\begin{align*}
-\left((T&rsquo;\otimes S&rsquo;)\circ(T\otimes S)\right)(v\otimes w)
-&amp;=(T&rsquo;\otimes S&rsquo;)((T\otimes S)(v\otimes w)) \\
-&amp;=(T&rsquo;\otimes S&rsquo;)(T(v)\otimes S(w)) \\
-&amp;=T&rsquo;(T(v))\otimes S&rsquo;(S(w)) \\ \\
-\left((T&rsquo;\circ T) \otimes (S&rsquo;\circ S)\right)(v\otimes w)
-&amp;=(T&rsquo;\circ T)(v)\otimes (S&rsquo;\circ S)(w) \\
-&amp;=T&rsquo;(T(v))\otimes S&rsquo;(S(w))
-\end{align*}
-(Follows from the definition \((T\otimes S)(v\otimes w)=T(v)\otimes S(w)\).) Since this holds for all pure tensors it holds for all elements of \(V\otimes W\). Thus \((T'\otimes S')\circ(T\otimes S) = (T'\circ T) \otimes (S'\circ S)\) and the tensor product of vector spaces preserves composition.</p>
-<h4 id="define-unit-object">Define unit object</h4>
-<p>The unit object is the underlying field \(k\in\Ob(\Vect_k)\) (the underlying field can always be viewed as a 1-dimensional vector space). \(k\otimes V\) and \(V\otimes k\) are both naturally isomorphic to \(V\). To see this, let \(v_1,v_2,\ldots,v_n\) be a basis for the vector space \(V\). Any nonzero element \(a\in k\) is a basis for \(k\) (\(\operatorname{span}(a)\) is all scalar multiples of \(a\) by any scalar in \(k\), so the span is all of \(k\)). We notice that \(V\otimes k \cong k\otimes V\cong V\).<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup> Specifically we have the left and right unitors \(L_V:k\otimes V\xrightarrow{\sim} V\) and \(R_V:V\otimes k\xrightarrow{\sim} V\):
-\begin{align*}
-L_V: a\otimes v &amp;\mapsto av \\
-R_V: v\otimes a &amp;\mapsto av
-\end{align*}
-where \(a\in k, v\in V\) and \(av\) is by scalar multiplication.</p>
-<h4 id="define-associator-and-unitors">Define associator and unitors</h4>
-<p>Let \(U,V,W\) be vector spaces over \(k\). We define the associator \(\alpha_{U,V,W}: (U\otimes V)\otimes W \xrightarrow{\sim} U\otimes(V\otimes W)\) naturally. Let \(u\in U,v\in V,w\in W\):
-</p>
-\[
-    \alpha_{U,V,W}: (u\otimes v)\otimes w \mapsto u\otimes(v\otimes w)
-\]<p>
-It&rsquo;s fairly obvious that the associator and unitors are injective: only \((0\otimes 0)\otimes 0\) maps to zero in \(u\otimes(v\otimes w)\), and likewise for the unitors if \(av=0\) then \(a=0\) or \(v=0\), so the tensor product \(a\otimes v=0\), and all kernels are trivial. Likewise they are both surjective by choosing the appropriate inputs.</p>
-<p>The associator reparenthesizes any expression as &ldquo;expected,&rdquo; so it ought to satisfy the pentagon axiom. Likewise the unitors are such that we can swap any scalar/element of the unit object \(k\) as expected, so it satisfies the triangle axiom. Full proof: ask a toddler on the street. Therefore we see \(\Vect_k\) can be given the structure of a monoidal category. <span class="p_qed">□</span>
-
-</p>
-</details>
-<p>Returning to the set of endofunctors of a category, it turns out that \(\End(\CC)\) can be given the structure of a monoidal category. We introduce a definition that is useful to show this.</p>
-<h2 id="natural-transformations">Natural Transformations</h2>
-<p><strong><u>Definition</u> (Natural transformation).</strong> A <em>natural transformation</em> is a morphism between two functors. Let \(\CC,\DD\) be categories, and let \(F,G:\CC\to\DD\) be functors. A natural transformation \(\alpha:F\Rightarrow G\)<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup> is the assignment from every object \(x\in\Ob(\CC)\) to a morphism \(\alpha_x:F(x)\to G(x)\) (\(\alpha_x\) is called the <em>component</em> of \(\alpha\) at the object \(x\)) in \(\DD\) (since \(F,G\) are functors, \(F(x),G(x)\in\Ob(\DD)\)), such that for all objects \(x,y\in\Ob(\CC)\) and morphisms \(\phi:x\to y\) in \(\CC\), the following diagram commutes:
-</p>
-\[
-\begin{CD}
-F(x) @> F(\phi) >> F(y) \\
-@V \alpha_x VV @VV \alpha_y V \\
-G(x) @>> G(\phi) > G(y)
-\end{CD}
-\]<p>Note: \(F(x),F(y),G(x),G(y)\in\Ob(\DD)\), and \(\alpha_x,\alpha_y,F(\phi),G(\phi)\) are morphisms in \(\DD\).</p>
-<p>The diagram above commutes if and only if the following morphisms in \(\DD\) are equal: \(G(\phi)\circ \alpha_x\) and \(\alpha_y \circ F(\phi)\), and \(\circ\) is composition defined in \(\DD\). To put it simply, we require that \(\alpha\) makes the diagram commute in order for it to preserve the structure of categories \(\CC,\DD\) and that of its functors/morphisms. <span class="p_qed">□</span>
-
-</p>
-<details open>
-<summary>Example: Vector space to its double dual</summary>
-<p>Let \(V\) be a vector space over a field \(k\). Recall its dual space \(V^*\) is:
-</p>
-\[
-    V^*=\{\text{linear maps } V\to k\}=\LL(V,k)
-\]<p>
-The double dual \(V^{**}\) (also written \((V^*)^*\)) of \(V\) is the dual space of \(V^*\):
-</p>
-\[
-    V^{**}=\{\text{linear maps } V^*\to k\}=\LL(V^*,k)
-\]<p>
-\(V\) is naturally isomorphic to \(V^{**}\). Why?</p>
-<p>We can do so by the evaluation map. We associate any \(v\in V\) to a map \(V^*\to k\) as such: for any \(\ell:V\to k, \ell\in V^*\), we map it to its value evaluated at \(v\) by \(\ell\mapsto \ell(v)\), which gives a map from \(V^*\) to \(k\). Intuitively, this map is natural because we do not need to &ldquo;choose&rdquo; anything. It is also injective and surjective. Thus \(V\) is naturally isomorphic to \(V^{**}\).</p>
-<h4 id="define-identity-and-double-dual-functors">Define identity and double dual functors</h4>
-<p>In category theoretical terms: \(V,V^{**}\in\Ob(\Vect_k)\) (since the linear maps form a vector space). We have the <em>identity</em> functor \(\Id_{\Vect_k}:\Vect_k\to\Vect_k\) that maps each vector space \(V\) to itself, and maps each morphism/linear map \(T:V\to W\) to itself.</p>
-<p>The double dual is also a functor \(\Phi\). It maps objects/vector space \(V\) to \(V^{**}\), obviously. If \(V,W\in\Ob(\Vect_k)\), then morphisms are linear maps \(T:V\to W\). \(\Phi\) should map \(T\) to a linear map in the double dual spaces \(V^{**}\to W^{**}\). We can do so by the <em>transpose</em> of linear maps.<sup id="fnref:7"><a href="#fn:7" class="footnote-ref" role="doc-noteref">7</a></sup> The first transpose of \(T\) is \(^tT:W^*\to V^*\), and the second transpose is \(^t(^t T):V^{**}\to W^{**}\).</p>
-<p>Specifically, if \(V,W\in\Ob(\Vect_k)\) and \(T:V\to W\) is a linear map, then the double dual functor \(\Phi\) does the following:
-</p>
-\[
-    \Phi(V)=V^{**}
-    \qquad
-    \Phi(T)={} ^t(^t T)
-\]<p>
-\(\Phi(T)={}^t(^tT)\) is not literally the same thing as \(T\), of course, as they are linear maps between different vector spaces. But, we have a natural association between them.</p>
-<p>This satisfies the functor laws. Briefly, if \(\id_V\) is the identity morphism/linear map in \(V\), then \(\Phi(\id_V)=^t(^t \id_V)=\id_{V^{**}}\) by definition of the transpose. Likewise, for composition:
-</p>
-\[
-    \Phi(S\circ T)
-    ={}^t(^t(S\circ T))
-    ={}^t(^tT\circ {}^tS)
-    ={}^tS \circ {} ^tT
-\]<p>
-So \(\Phi\) preserves both composition and the identity, so \(\Phi\) is indeed a functor.</p>
-<h4 id="define-natural-transformation">Define natural transformation \(\Id_{\Vect_k}\Rightarrow\Phi\)</h4>
-<p>We can define the natural transformation \(\alpha\) between functors \(\Id_{\Vect_k}\) and \(\Phi\) as such: for each object/vector space \(V\in\Ob(\Vect_k)\), define the component \(\alpha_V:\Id_{\Vect_k}(V)\to\Phi(V)\) (i.e. \(V\to V^{**}\)) as follows, for \(v\in V\):
-</p>
-\[
-    \alpha_V(v)=(\underbrace{\ell}_{V^*} \mapsto \underbrace{\ell(v)}_{k}) \in V^{**}
-\]<p>
-i.e. the evaluation map with \(\ell:V\to k\) as <em>any arbitrary</em> element of \(V^*\). We do not need to make a choice for \(\ell\). We need to check: \(\alpha_V\) is indeed a morphism/linear map in \(V^{**}\), and it makes the diagram in the definition commute.</p>
-<p>By definition, each component \(\alpha_V\) must be a morphism in \(V^{**}\), i.e. a linear map. Indeed \(\alpha_V\in V^{**}\), so it remains to check whether it is linear. Let \(v,v'\in V\):
-\begin{align*}
-\alpha_V(v+v&rsquo;)
-&amp;=(\ell\mapsto \ell(v+v&rsquo;))
-=(\ell\mapsto (\ell(v)+\ell(v&rsquo;))) \\
-&amp;=(\ell\mapsto\ell(v))+(\ell\mapsto\ell(v&rsquo;))
-=\alpha_V(v)+\alpha_V(v&rsquo;)
-\end{align*}
-Since \(\ell\in V^*\) is linear. The sum of elements in the dual space is defined as the pointwise sum, and scalar multiples are defined as pointwise scalar multiples. Let \(\lambda\in k\) be a scalar value:
-\begin{align*}
-\alpha_V(\lambda v)
-&amp;=(\ell\mapsto \ell(\lambda v))
-=(\ell\mapsto (\lambda\ell(v))) \\
-&amp;=\lambda(\ell\mapsto\ell(v))
-=\lambda\alpha_V(v)
-\end{align*}
-So \(\alpha_V\) is indeed linear, so it is a morphism in \(V^{**}\).</p>
-<h4 id="check-natural-transformation-axiom">Check natural transformation axiom</h4>
-<p>Since we claim to have a natural transformation \(\Id_{\Vect_k}\Rightarrow\Phi\) we want the following diagram to commute (since \(\Phi(V)=V^{**}\) and likewise for \(W\)):
-</p>
-\[
-\begin{CD}
-V @> T >> W \\
-@V \alpha_{V} VV @VV \alpha_W V \\
-V^{**} @>> \Phi(T) > W^{**}
-\end{CD}
-\]<p>
-where \(V,W\in\Ob(\Vect_k)\) are objects/vector spaces, \(T:V\to W\) is a morphism/linear map, and \(\Phi\) is the double dual functor defined previously. Recall \(\Phi(T)={}^t(^tT):V^{**}\to W^{**}\), the double transpose of \(T\).</p>
-<p>We check that \(\Phi(T)\circ \alpha_V=\alpha_W\circ T\). Clearly, both are maps \(V\to W^{**}\). Let \(v\in V\).
-</p>
-\[
-    (\alpha_W\circ T)(v)
-    =\alpha_W(T(v))
-    =(\ell\mapsto \ell(T(v)))
-\]<p>
-Note that unlike before, \(\ell\in W^*\) (instead of \(V^*\)). The above is indeed defined because \(T(v)\in W\), so \(\ell(T(v))\in k\).</p>
-<p>Note \((\Phi(T)\circ\alpha_V)(v)=\left(^t(^t T)\right)(\alpha_V(v))\). By definition, \(^t(^t T):V^{**}\to W^{**}\) and is given by \(\left(^t(^t T)\right)(\mu)=\mu\circ{}^t T\) with \(\mu\in V^{**}\) (this follows by taking the transpose of \(^tT\)). Since \(\alpha_V(v)\in V^{**}\):<sup id="fnref:8"><a href="#fn:8" class="footnote-ref" role="doc-noteref">8</a></sup>
-</p>
-\[
-    (\Phi(T)\circ\alpha_V)(v)
-    =\left(^t(^t T)\right)(\alpha_V(v))
-    ={} \alpha_V(v)\circ{}^tT
-\]<p>
-Check types: \(\Phi(T)\circ\alpha_V:V\to W^{**}\), so we expect the value above (which is the a map \(V\to W^{**}\) evaluated at \(v\in V\)) to be an element of \(W^{**}\), i.e. a map \(W^*\to k\). The input would be an input to \(^tT:W^*\to V^*\), which is \(W^*\) as expected. The output is the output of \(\alpha_V(v):V\to k\), which is \(k\). OK.</p>
-<p>We know the composition above is an element of \(W^{**}\), or a map \(W^*\to k\). Interpret this as &ldquo;given an element \(\ell\in W^*\), we first use \(^tT\) to map it to an element of \(V^*\), then evaluate that at \(v\in V\) by \(\alpha_V\).&rdquo; To do this, we can write:
-</p>
-\[
-    (\Phi(T)\circ\alpha_V)(v)
-    =(\ell \mapsto \left(\left(^tT\right)(\ell)\right)(v) )
-\]<p>
-Again, by definition of the transpose \(^tT:W^*\to V^*\), we have \(\left(^tT\right)(\ell)=\ell\circ T\in V^*\).
-</p>
-\[
-    (\Phi(T)\circ\alpha_V)(v)
-    =(\ell \mapsto (\ell\circ T)(v) )
-    =(\ell \mapsto \ell(T(v)) )
-\]<p>
-This is exactly \((\alpha_W\circ T)(v)\) from before, so we conclude that the diagram does indeed commute by our definitions of \(\alpha\) as the evaluation map and \(\Phi\) as the double transpose. Thus, we have demonstrated above a natural transformation \(\alpha:\Id_{\Vect_k} \Rightarrow \Phi\).</p>
-<p>Last thing: notice that \(\Id_{\Vect_k}\) and \(\Phi\) are both endofunctors: \(\Id_{\Vect_k}\) obviously, but \(\Phi\) takes vector spaces \(V\) to double dual <em>vector spaces</em> \(V^{**}\), so in fact \(\Phi:\Vect_k\to\Vect_k\). As we&rsquo;ll see next we can give \(\End(\Vect_k)\) the structure of a category such that \(\alpha_V\) is a morphism between objects \(\Id_{\Vect_k}\) and \(\Phi\).</p>
-</details>
-Now we have enough for the proof that \(\End(\CC)\) is a monoidal category.
+ -->
+<!---->
+<!-- <details open> -->
+<!-- <summary>Example: Vector space to its double dual</summary> -->
+<!---->
+<!-- Let \(V\) be a vector space over a field \(k\). Recall its dual space \(V^*\) is: -->
+<!-- \[ -->
+<!--     V^*=\{\text{linear maps } V\to k\}=\LL(V,k) -->
+<!-- \] -->
+<!-- The double dual \(V^{**}\) (also written \((V^*)^*\)) of \(V\) is the dual space of \(V^*\): -->
+<!-- \[ -->
+<!--     V^{**}=\{\text{linear maps } V^*\to k\}=\LL(V^*,k) -->
+<!-- \] -->
+<!-- \(V\) is naturally isomorphic to \(V^{**}\). Why? -->
+<!---->
+<!-- We can do so by the evaluation map. We associate any \(v\in V\) to a map \(V^*\to k\) as such: for any \(\ell:V\to k, \ell\in V^*\), we map it to its value evaluated at \(v\) by \(\ell\mapsto \ell(v)\), which gives a map from \(V^*\) to \(k\). Intuitively, this map is natural because we do not need to "choose" anything. It is also injective and surjective. Thus \(V\) is naturally isomorphic to \(V^{**}\). -->
+<!---->
+<!-- #### Define identity and double dual functors -->
+<!---->
+<!-- In category theoretical terms: \(V,V^{**}\in\Ob(\Vect_k)\) (since the linear maps form a vector space). We have the *identity* functor \(\Id_{\Vect_k}:\Vect_k\to\Vect_k\) that maps each vector space \(V\) to itself, and maps each morphism/linear map \(T:V\to W\) to itself. -->
+<!---->
+<!-- The double dual is also a functor \(\Phi\). It maps objects/vector space \(V\) to \(V^{**}\), obviously. If \(V,W\in\Ob(\Vect_k)\), then morphisms are linear maps \(T:V\to W\). \(\Phi\) should map \(T\) to a linear map in the double dual spaces \(V^{**}\to W^{**}\). We can do so by the *transpose* of linear maps.[^transpose] The first transpose of \(T\) is \(^tT:W^*\to V^*\), and the second transpose is \(^t(^t T):V^{**}\to W^{**}\).  -->
+<!---->
+<!-- Specifically, if \(V,W\in\Ob(\Vect_k)\) and \(T:V\to W\) is a linear map, then the double dual functor \(\Phi\) does the following: -->
+<!-- \[ -->
+<!--     \Phi(V)=V^{**} -->
+<!--     \qquad -->
+<!--     \Phi(T)={} ^t(^t T) -->
+<!-- \] -->
+<!-- \(\Phi(T)={}^t(^tT)\) is not literally the same thing as \(T\), of course, as they are linear maps between different vector spaces. But, we have a natural association between them. -->
+<!---->
+<!-- This satisfies the functor laws. Briefly, if \(\id_V\) is the identity morphism/linear map in \(V\), then \(\Phi(\id_V)=^t(^t \id_V)=\id_{V^{**}}\) by definition of the transpose. Likewise, for composition: -->
+<!-- \[ -->
+<!--     \Phi(S\circ T) -->
+<!--     ={}^t(^t(S\circ T)) -->
+<!--     ={}^t(^tT\circ {}^tS) -->
+<!--     ={}^tS \circ {} ^tT -->
+<!-- \] -->
+<!-- So \(\Phi\) preserves both composition and the identity, so \(\Phi\) is indeed a functor. -->
+<!-- [^transpose]: Let \(V,W\) be vector spaces over a field \(k\). For a linear map \(T:V\to W\), we can naturally define an induced map \(W^*\to V^*\) called the *transpose* \(^tT\). Let \(\ell:W\to k\) (so \(\ell\in W^*\)). We can map it to an element in \(V^*\) by composition: \(\ell\circ T:V\to k\). The map from \(\ell\in W^*\) to \(\ell\circ T\in V^*\) is the transpose \(^t T\). See the following diagram: -->
+<!-- \[ -->
+<!-- \begin{CD} -->
+<!-- V @> T >> W \\ -->
+<!-- @V {}\left(^tT\right)(\ell){}={}\ell\circ T VV @VV \ell V \\ -->
+<!-- k @= k -->
+<!-- \end{CD} -->
+<!-- \] -->
+<!-- If \(A\) is the matrix representation of \(T:V\to W\) with respect to the basis \(v_1,\ldots,v_m\) for \(V\) and \(w_1,\ldots,w_n\) for \(W\), then the matrix representation of the transpose \(^tT:W^*\to V^*\) is the matrix transpose \(A^T\) with respect to the [dual basis](https://en.wikipedia.org/wiki/Dual_basis) \(w_1^*,\ldots,w_n^*\) for \(W^*\) and \(v_1^*,\ldots,v_m^*\) for \(V^*\). Because of, uhh, [reasons](https://math.stackexchange.com/a/1138700). -->
+<!---->
+<!-- #### Define natural transformation \(\Id_{\Vect_k}\Rightarrow\Phi\) -->
+<!---->
+<!-- We can define the natural transformation \(\alpha\) between functors \(\Id_{\Vect_k}\) and \(\Phi\) as such: for each object/vector space \(V\in\Ob(\Vect_k)\), define the component \(\alpha_V:\Id_{\Vect_k}(V)\to\Phi(V)\) (i.e. \(V\to V^{**}\)) as follows, for \(v\in V\): -->
+<!-- \[ -->
+<!--     \alpha_V(v)=(\underbrace{\ell}_{V^*} \mapsto \underbrace{\ell(v)}_{k}) \in V^{**} -->
+<!-- \] -->
+<!-- i.e. the evaluation map with \(\ell:V\to k\) as *any arbitrary* element of \(V^*\). We do not need to make a choice for \(\ell\). We need to check: \(\alpha_V\) is indeed a morphism/linear map in \(V^{**}\), and it makes the diagram in the definition commute. -->
+<!---->
+<!-- By definition, each component \(\alpha_V\) must be a morphism in \(V^{**}\), i.e. a linear map. Indeed \(\alpha_V\in V^{**}\), so it remains to check whether it is linear. Let \(v,v'\in V\): -->
+<!-- \begin{align*} -->
+<!--     \alpha_V(v+v') -->
+<!--     &=(\ell\mapsto \ell(v+v'))  -->
+<!--     =(\ell\mapsto (\ell(v)+\ell(v'))) \\\\ -->
+<!--     &=(\ell\mapsto\ell(v))+(\ell\mapsto\ell(v')) -->
+<!--     =\alpha_V(v)+\alpha_V(v') -->
+<!-- \end{align*} -->
+<!-- Since \(\ell\in V^*\) is linear. The sum of elements in the dual space is defined as the pointwise sum, and scalar multiples are defined as pointwise scalar multiples. Let \(\lambda\in k\) be a scalar value: -->
+<!-- \begin{align*} -->
+<!--     \alpha_V(\lambda v) -->
+<!--     &=(\ell\mapsto \ell(\lambda v))  -->
+<!--     =(\ell\mapsto (\lambda\ell(v))) \\\\ -->
+<!--     &=\lambda(\ell\mapsto\ell(v)) -->
+<!--     =\lambda\alpha_V(v) -->
+<!-- \end{align*} -->
+<!-- So \(\alpha_V\) is indeed linear, so it is a morphism in \(V^{**}\). -->
+<!---->
+<!-- #### Check natural transformation axiom -->
+<!---->
+<!-- Since we claim to have a natural transformation \(\Id_{\Vect_k}\Rightarrow\Phi\) we want the following diagram to commute (since \(\Phi(V)=V^{**}\) and likewise for \(W\)): -->
+<!-- \[ -->
+<!-- \begin{CD} -->
+<!-- V @> T >> W \\ -->
+<!-- @V \alpha_{V} VV @VV \alpha_W V \\ -->
+<!-- V^{**} @>> \Phi(T) > W^{**} -->
+<!-- \end{CD} -->
+<!-- \] -->
+<!-- where \(V,W\in\Ob(\Vect_k)\) are objects/vector spaces, \(T:V\to W\) is a morphism/linear map, and \(\Phi\) is the double dual functor defined previously. Recall \(\Phi(T)={}^t(^tT):V^{**}\to W^{**}\), the double transpose of \(T\). -->
+<!---->
+<!-- We check that \(\Phi(T)\circ \alpha_V=\alpha_W\circ T\). Clearly, both are maps \(V\to W^{**}\). Let \(v\in V\). -->
+<!-- \[ -->
+<!--     (\alpha_W\circ T)(v) -->
+<!--     =\alpha_W(T(v)) -->
+<!--     =(\ell\mapsto \ell(T(v))) -->
+<!-- \] -->
+<!-- Note that unlike before, \(\ell\in W^*\) (instead of \(V^*\)). The above is indeed defined because \(T(v)\in W\), so \(\ell(T(v))\in k\). -->
+<!---->
+<!-- Note \((\Phi(T)\circ\alpha_V)(v)=\left(^t(^t T)\right)(\alpha_V(v))\). By definition, \(^t(^t T):V^{**}\to W^{**}\) and is given by \(\left(^t(^t T)\right)(\mu)=\mu\circ{}^t T\) with \(\mu\in V^{**}\) (this follows by taking the transpose of \(^tT\)). Since \(\alpha_V(v)\in V^{**}\):[^intertext] -->
+<!-- \[ -->
+<!--     (\Phi(T)\circ\alpha_V)(v) -->
+<!--     =\left(^t(^t T)\right)(\alpha_V(v)) -->
+<!--     ={} \alpha_V(v)\circ{}^tT -->
+<!-- \] -->
+<!-- Check types: \(\Phi(T)\circ\alpha_V:V\to W^{**}\), so we expect the value above (which is the a map \(V\to W^{**}\) evaluated at \(v\in V\)) to be an element of \(W^{**}\), i.e. a map \(W^*\to k\). The input would be an input to \(^tT:W^*\to V^*\), which is \(W^*\) as expected. The output is the output of \(\alpha_V(v):V\to k\), which is \(k\). OK. -->
+<!-- [^intertext]: I apologize for the lack of alignment of "\(=\)" in these calculations; it does bother me somewhat too. Apparently Hugo \(\LaTeX\) does not support `\intertext`, and I am too lazy to screw around with CSS to emulate it. -->
+<!---->
+<!-- We know the composition above is an element of \(W^{**}\), or a map \(W^*\to k\). Interpret this as "given an element \(\ell\in W^*\), we first use \(^tT\) to map it to an element of \(V^*\), then evaluate that at \(v\in V\) by \(\alpha_V\)." To do this, we can write: -->
+<!-- \[ -->
+<!--     (\Phi(T)\circ\alpha_V)(v) -->
+<!--     =(\ell \mapsto \left(\left(^tT\right)(\ell)\right)(v) ) -->
+<!-- \] -->
+<!-- Again, by definition of the transpose \(^tT:W^*\to V^*\), we have \(\left(^tT\right)(\ell)=\ell\circ T\in V^*\). -->
+<!-- \[ -->
+<!--     (\Phi(T)\circ\alpha_V)(v) -->
+<!--     =(\ell \mapsto (\ell\circ T)(v) ) -->
+<!--     =(\ell \mapsto \ell(T(v)) ) -->
+<!-- \] -->
+<!-- This is exactly \((\alpha_W\circ T)(v)\) from before, so we conclude that the diagram does indeed commute by our definitions of \(\alpha\) as the evaluation map and \(\Phi\) as the double transpose. Thus, we have demonstrated above a natural transformation \(\alpha:\Id_{\Vect_k} \Rightarrow \Phi\). -->
+<!---->
+<!-- Last thing: notice that \(\Id_{\Vect_k}\) and \(\Phi\) are both endofunctors: \(\Id_{\Vect_k}\) obviously, but \(\Phi\) takes vector spaces \(V\) to double dual *vector spaces* \(V^{**}\), so in fact \(\Phi:\Vect_k\to\Vect_k\). As we'll see next we can give \(\End(\Vect_k)\) the structure of a category such that \(\alpha_V\) is a morphism between objects \(\Id_{\Vect_k}\) and \(\Phi\). -->
+<!-- </details> -->
+<!-- Now we have enough for the proof that \(\End(\CC)\) is a monoidal category. -->
+<!---->
 <h2 id="monoidal-category-of-endofunctors">Monoidal Category of Endofunctors</h2>
 <p><strong><u>Proof</u> (\(\End(\CC)\) is a monoidal category).</strong> The objects of \(\End(\CC)\) are endofunctors \(F:\CC\to\CC\). The morphisms are a bit more complex. What actually is a morphism? In familiar categories like the category of sets or \(\Vect_k\), morphisms are functions/linear maps between two sets/vector spaces. These would be natural ways to define a morphism in these particular categories. But morphisms of categories in general do not have to be maps. In general, the hom-set of two objects of a category is just a &ldquo;thing that is provided when you define a category \(\CC\),&rdquo; and the hom-sets collectively have some additional properties like identity and composition. Morphisms are just &ldquo;things&rdquo; in the hom-set; what they specifically are depends on the category.</p>
 <p>For clarity, we will use \(\Hom_X\) to denote a hom-set in the category \(X\), since we will be working with \(\CC\) as well as the (supposed) category \(\End(\CC)\).</p>
@@ -723,7 +773,7 @@ Since we know each component of \(L_F\) and \(R_F\), we can define them as the i
 \]<p>
 (where \(F\in\Ob(\End(\CC))\) is an endofunctor of \(\CC\).)</p>
 <h4 id="define-associator">Define associator</h4>
-<p>Let \(F,G,H\in\Ob(\End\CC)\) be objects and endomorphisms. Recall the associator \(\psi_{F,G,H}\) is an isomorphism such that:<sup id="fnref:9"><a href="#fn:9" class="footnote-ref" role="doc-noteref">9</a></sup>
+<p>Let \(F,G,H\in\Ob(\End\CC)\) be objects and endomorphisms. Recall the associator \(\psi_{F,G,H}\) is an isomorphism such that:<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>
 </p>
 \[
     \psi_{F,G,H}:(F\otimes G)\otimes H \xRightarrow{\sim} F\otimes(G\otimes H)
@@ -757,20 +807,115 @@ Intuitively, we can perform this &ldquo;unwinding&rdquo; because composition \(\
 The identity morphisms in both \(\CC\) (for the components at objects \(X\in\Ob(\CC)\)) and \(\End(\CC)\) are invertible, so \(\psi_{F,G,H}=1_{F\circ G\circ H}\) is invertible and thus an isomorphism.</p>
 <p>Again, we can do this because the composition of functors is associative.</p>
 <h4 id="check-pentagon-and-triangle-axioms">Check pentagon and triangle axioms</h4>
-<p>I can&rsquo;t lie, the pentagon and triangle axioms are trivial here. They would just be composing the identity natural transformation a bunch of times for both diagrams, so they have to commute.</p>
+<p>The pentagon and triangle axioms are fairly trivial here. They would just be composing the identity natural transformation a bunch of times for both diagrams, so they have to commute.</p>
 <p>Thus completes our proof that \(\End(\CC)\) is a monoidal category with the choice of the tensor product, associator and unitors chosen above.<span class="p_qed">□</span>
 
 </p>
 <h2 id="monoid-objects">Monoid Objects</h2>
-<p><strong><u>Definition</u> (Monoidal object).</strong> A <em>monoid object</em> in a monoidal category \(\CC\) with tensor product \(\otimes\) and unit object \(I\in\Ob(\CC)\) is an object \(M\in\Ob(\CC)\) together with two morphisms:</p>
+<p><strong><u>Definition</u> (Monoid object).</strong> Let \(\CC\) be a monoidal category with:</p>
+<ul>
+<li>Tensor product \(\otimes:\CC\times\CC\to\CC\);</li>
+<li>Unit object \(I\in\Ob(\CC)\);</li>
+<li>For any three objects \(X,Y,Z\in\Ob(\CC)\), the associator \(\alpha_{X,Y,Z}:(X\otimes Y)\otimes Z\xrightarrow{\sim} X\otimes(Y\otimes Z)\);</li>
+<li>For any object \(X\in\Ob(\CC)\), the left and right unitors \(L_X:I\otimes X\xrightarrow{\sim} X\) and \(R_X:X\otimes I\xrightarrow{\sim} X\).</li>
+</ul>
+<p>A <em>monoid object</em> in the \(\CC\) is an object \(M\in\Ob(\CC)\) together with the following morphisms:</p>
 <ul>
 <li>Multiplication: \(\mu: M\otimes M\to M\).</li>
 <li>Unit: \(\eta: I\to M\).</li>
 </ul>
-<h2 class="unnumbered" id="references">References</h2>
+<p>such that the following pentagon diagram:
+</p>
+\[\begin{CD}
+(M\otimes M)\otimes M @>{\alpha}>> M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
+@V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
+M\otimes M @>{\mu}>> M @= M \\
+\end{CD}
+\]<p>
+and the unitor diagram:
+</p>
+\[
+\begin{CD}
+I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
+@V{L_M}VV @VV{\mu}V @VV{R_M}V \\
+M @= M @= M
+\end{CD}
+\]<p>
+both commute. The pentagon diagram is similar to that of the monoidal category: we can get \((M\otimes M)\otimes M\) down to just \(M\) by applying the multiplication operation \(\mu\) twice, or equivalently by reparenthesizing first with the associator, and then multiplying twice. The unitor diagram says that you can use the unit morphism \(\eta\) to get \(I\otimes M\) or \(M\otimes I\) to \(M\) in two ways: by applying the left or right unitors directly, or by using the unit morphism \(\eta\) to get them down to \(M\otimes M\) first, and then using multiplication \(\mu\). <span class="p_qed">□</span>
+
+</p>
+<details open>
+<summary>Example: Monoid in abstract algebra</summary>
+<p>A monoid in abstract algebra is a monoid object in the monoidal category of sets! (A monoid is a group without the inverse axiom.<sup id="fnref1:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>)</p>
+<p>The category of sets is denoted \(\newcommand{Set}{\mathrm{Set}}\Set\). The objects in this category are sets, the morphisms are functions between sets, and the composition operator is standard function composition. Specifically, if \(A,B\in\Ob(\Set)\) are sets, then the hom-set is \(\Hom(A,B)=\{\text{functions }A\to B\}\). If \(A,B,C\in\Ob(\Set)\) and \(f:A\to B,g:B\to C\) are morphisms/functions, then \(g\circ f\in\Hom(A,C)\) is given by composition of functions.</p>
+<p>\(\Set\) can be made into a monoidal category by defining the tensor product \(\otimes\) as the Cartesian product. If \(A,B\in\Ob(\Set)\) are sets, then their tensor product is:
+</p>
+\[
+    A\otimes B
+    =A\times B
+    =\{ (a,b) \mid a\in A,b\in B \}
+    \in \Set
+\]<p>
+Let \(f:A\to C, g:B\to D\) be morphisms. The tensor product of morphisms \(f\otimes g\) act separately on the two entries of the Cartesian product \(A\times B\), with \(f\) on the \(A\) entry and \(g\) on the \(B\) entry.</p>
+<p>The associator \(\alpha_{A,B,C}:(A\otimes B)\otimes C\xrightarrow{\sim} A\otimes(B\otimes C)\) is a canonical isomorphism given by \(((a,b),c)\mapsto(a,(b,c))\).</p>
+<p>The unit object is any one-element set \(I=\{\star\}\in\Ob(\Set)\) (where \(\star\) is Literally Anything). The left and right unitors \(L_A:I\otimes A\to A\) and \(R_A:A\otimes I\to A\) are simply \(L_A:(\star,a)\mapsto a\) and \(R_A:(a,\star)\mapsto a\). These are injective because there is only one element \(\star\in I\), and thus these are canonical isomorphisms.</p>
+<p>Checking the pentagon and unitor axioms are left as an exercise to the reader.</p>
+<p>Now suppose we have a monoid object \(M\) in \(\Set\) with multiplication \(\mu\) and unit \(\eta\). \(M\) is simply a set. Then \(\mu:M\times M\to M\) is simply the monoid law/operation, and \(\eta\) is the map from \(\star\) to the identity \(e\) in the monoid \(M\).</p>
+<p>\(\mu\) takes a pair of elements in \(M\) to an element in \(M\), so the (supposed) monoid law is closed. The identity axiom \(ea=ae=a\) for all \(a\in M\) is guaranteed by the unitor axiom, and associativity \(a(bc)=(ab)c\) follows from the pentagon diagram.</p>
+</details>
+<p>Recall that the category of endofunctors \(\End(\CC)\) have objects endofunctors \(\CC\to\CC\), morphisms natural transformations between endofunctors, and is made a monoidal category with tensor product given by composition of endofunctors. Further recall that the unit object in \(\End(\CC)\) is the identity endofunctor \(\Id_\CC\) mapping each object/endomorphism and morphism/natural transformation to itself.</p>
+<p>A monad in \(\CC\) is a monoid object in \(\End(\CC)\), that is:</p>
+<ul>
+<li>An object/endomorphism \(M\in\Ob(\End(\CC))\);</li>
+<li>A morphism \(\mu:M\otimes M\to M\), that is a natural transformation \(\mu:M\circ M\Rightarrow M\);</li>
+<li>A morphism \(\eta:I\to M\), that is a natural transformation \(\eta:\Id_\CC\Rightarrow M\).</li>
+</ul>
+<p>Recall that the associator and unitors of \(\End(\CC)\) are identities: for objects/endofunctors \(F,G,H\in\Ob(\End(\CC))\), since the tensor product is composition and composition is associative:
+</p>
+\[
+    (F\otimes G)\otimes H
+    =(F\circ G)\circ H
+    =F\circ(G\circ H)
+    =F\otimes(G\otimes H)
+\]<p>
+Likewise the unit object is chosen to be \(\Id_\CC\), and:
+</p>
+\[
+    I\otimes F
+    =\Id_\CC \circ F
+    =F
+    =F\circ\Id_\CC
+    =F\otimes I
+\]<p>
+So the associator and unitor morphisms in \(\End(\CC)\) are simply the identity. More specifically they are the identity natural transformations: \(\alpha_{F,G,H}=1_{F,G,H}\) and \(L_F=R_F=1_F\). The component at \(X\in\Ob(\CC)\) of these are \((\alpha_{F,G,H})_X=(1_{F,G,H})_X=\id_{F(G(H(X)))}\), which is the identity morphism of the object \(F(G(H(X)))\in\Ob(\CC)\), and likewise for \(1_F\).</p>
+<p>Therefore the pentagon and unitor axioms for monoid objects reduce to (recall \(\otimes=\circ\)):
+</p>
+\[\begin{CD}
+(M\otimes M)\otimes M @= M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
+@V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
+M\otimes M @>{\mu}>> M @= M \\
+\end{CD}
+\]<p>
+and the unitor diagram:
+</p>
+\[
+\begin{CD}
+I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
+@V{L_M}VV @VV{\mu}V @VV{R_X}V \\
+M @= M @= M
+\end{CD}
+\]<p>To read these in \(\CC\), we compute the components of the four tensor products, using \((\alpha\otimes\beta)_X=\alpha_{G'(X)}\circ F(\beta_X)\) for \(\alpha:F\Rightarrow F'\), \(\beta:G\Rightarrow G'\), and the fact that functors preserve identities:
+</p>
+\[\begin{aligned}
+    (\mu\otimes 1_T)_X&=\mu_{T(X)}\circ T(T(\id_{T(X)}))=\mu_{T(X)}, &\qquad
+    (1_T\otimes\mu)_X&=\id_{T(T(X))}\circ T(\mu_X)=T(\mu_X), \\
+    (\eta\otimes 1_T)_X&=\eta_{T(X)}\circ\Id_\CC(\id_{T(X)})=\eta_{T(X)}, &\qquad
+    (1_T\otimes\eta)_X&=\id_{T(T(X))}\circ T(\eta_X)=T(\eta_X).
+\end{aligned}\]<h2 class="unnumbered" id="references">References</h2>
 <ul>
 <li>Joseph D. Harris, Math 55 lecture notes.</li>
 <li><a href="https://en.wikipedia.org/wiki/Category_%28mathematics%29">https://en.wikipedia.org/wiki/Category_(mathematics)</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Monoid_%28category_theory%29">https://en.wikipedia.org/wiki/Monoid_(category_theory)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Functor">https://en.wikipedia.org/wiki/Functor</a>.</li>
 <li><a href="https://en.wikipedia.org/wiki/Product_category">https://en.wikipedia.org/wiki/Product_category</a>.</li>
 <li><a href="https://en.wikipedia.org/wiki/Monoidal_category">https://en.wikipedia.org/wiki/Monoidal_category</a>.</li>
@@ -787,49 +932,13 @@ The identity morphisms in both \(\CC\) (for the components at objects \(X\in\Ob(
 <li>Identity. There exists an element \(e\in S\) such that \(ae=ea=a\) for all \(a\in S\).</li>
 <li>Associativity. For all \(a,b,c\in S\), we have \((ab)c=a(bc)\).</li>
 </ul>
-<p>(If a monoid satisfies the inverse axiom, then it is also a <em>group</em>: for all \(a\in S\), there exists an <em>inverse</em> \(b\in S\) such that \(ab=ba=e\).) As we&rsquo;ll see, the a <em>monoid object</em> in category theory is a generalization of a monoid defined above.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>(If a monoid satisfies the inverse axiom, then it is also a <em>group</em>: for all \(a\in S\), there exists an <em>inverse</em> \(b\in S\) such that \(ab=ba=e\).) As we&rsquo;ll see, the a <em>monoid object</em> in category theory is a generalization of a monoid defined above.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
 <p>\(\End(C)\) is not always be a set, because it might be too big. For example, consider the category \(\CC\) of all sets. We have an embedding of all sets (i.e. objects of \(\CC\)) to an endofunctor of \(\CC\) as such: for all \(A\in\Ob(\CC)\), let \(K_A:\CC\to\CC\) be a mapping that maps all objects of \(\CC\) to the set/object \(A\), and all morphisms to \(\id_A\). \(K_A\) satisfies the requirements of a functor (preservation of composition and identity), and is thus an endofunctor. There is an associated endofunctor \(K_X\in\End(\CC)\) for each object in \(\CC\), so we have an embedding of every set in \(\End(C)\). But, a set cannot contain all sets (or have an embedding of all sets), so \(\End(C)\) is not a set. In this case, \(\End(C)\) is in fact a <em>proper class</em>. For &ldquo;small&rdquo; categories \(\CC\), however, \(\End(\CC)\) is actually a set.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:3">
-<p>trust me bro&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:4">
-<p>The cosets of a subspace are parallel shifts of that subspace by a constant vector: if \(W\) is a subspace of \(V\), then for all \(v\in V\) we have a coset of \(W\): \(v+W=\{v+w \mid w\in W\}\). Two elements \(a,b\in U\) are in the same coset if and only if \(a+U_0\) and \(b+U_0\) the same coset. If \(a+U_0=b+U_0\), then for all \(r\in U_0\), there exists some \(r'\in U_0\) such that \(a+r=b+r_0 \implies a-b=r-r_0 \implies a-b\in U_0\). The converse is trivial.</p>
-<p>In \(U/U_0\), the cosets of \(U_0\) in the form \(a+U_0\) with \(a\in U\) is the subset of \(U\) that differ from \(a\) by an element of \(U_0\), i.e. \(a+U_0=\{a+u \mid u\in U_0\}\). Recall each of the relations used to define \(U_0\). We are saying that \(a+U_0\) is <strong>the subset of \(V\) that equals \(a\) in \(V\otimes W=U/U_0\) by bilinearity</strong>. For example, take \(a=(2v)\otimes (3w)\). Using the definition of the coset \(a+U_0\), and take:
-</p>
-\[\begin{aligned}
-    u
-    &=\underbrace{-1}_{\in k}\cdot \underbrace{((2v)\otimes (3w)-3((2v)\otimes w))}_{=(2v)\otimes (\lambda w)-\lambda((2v)\otimes w)}+\underbrace{(-3)}_{\in k}\cdot\underbrace{((2v)\otimes w-2(v\otimes w))}_{=(\lambda v)\otimes w-\lambda(v\otimes w)} \\
-    &=\cancel{3((2v)\otimes w)}-(2v)\otimes (3w)+6(v\otimes w)-\cancel{3((2v)\otimes w)} \\
-    &=6(v\otimes w)-(2v)\otimes (3w)
-\end{aligned}\]<p>
-In the first line note that \(u\) is the linear combination (with weights \(-1\) and \(-3\)) of two expressions in the basis of \(U_0\) defined before (specifically, the last two). \(a+u=6(v\otimes w)\), so therefore \(6(v\otimes w)\) and \((2v)\otimes (3w)\) are in the same coset and are therefore in fact the same in \(V\otimes W=U/U_0\).&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:5">
-<p>\(V\otimes k\) has basis \(\{ v_i\otimes a \mid 1\leq i\leq n \}\) and \(k\otimes V\) has basis \(\{ a\otimes v_i \mid 1\leq i\leq n \}\), with \(a\in k, a\neq 0\) (so that \(a\) is a basis for \(k\) viewed as a vector space). Both have exactly \(n=\dim V\) basis vectors, so \(\dim V=\dim(V\otimes k)=\dim(k\otimes V)\). Since all are vector spaces over a field \(k\), and all vector spaces of the same dimension over the same field are isomorphic, the statement above is true.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:6">
-<p>(Not an exponent!) I think the notational convention here is to use \(\Rightarrow\) for natural transformations between functors, like \(\alpha\), but use \(\to\) for morphisms and functors.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:7">
-<p>Let \(V,W\) be vector spaces over a field \(k\). For a linear map \(T:V\to W\), we can naturally define an induced map \(W^*\to V^*\) called the <em>transpose</em> \(^tT\). Let \(\ell:W\to k\) (so \(\ell\in W^*\)). We can map it to an element in \(V^*\) by composition: \(\ell\circ T:V\to k\). The map from \(\ell\in W^*\) to \(\ell\circ T\in V^*\) is the transpose \(^t T\). See the following diagram:
-</p>
-\[
-\begin{CD}
-V @> T >> W \\
-@V {}\left(^tT\right)(\ell){}={}\ell\circ T VV @VV \ell V \\
-k @= k
-\end{CD}
-\]<p>
-If \(A\) is the matrix representation of \(T:V\to W\) with respect to the basis \(v_1,\ldots,v_m\) for \(V\) and \(w_1,\ldots,w_n\) for \(W\), then the matrix representation of the transpose \(^tT:W^*\to V^*\) is the matrix transpose \(A^T\) with respect to the <a href="https://en.wikipedia.org/wiki/Dual_basis">dual basis</a> \(w_1^*,\ldots,w_n^*\) for \(W^*\) and \(v_1^*,\ldots,v_m^*\) for \(V^*\). Because of, uhh, <a href="https://math.stackexchange.com/a/1138700">reasons</a>.&#160;<a href="#fnref:7" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:8">
-<p>I apologize for the lack of alignment of &ldquo;\(=\)&rdquo; in these calculations; it does bother me somewhat too. Apparently Hugo \(\LaTeX\) does not support <code>\intertext</code>, and I am too lazy to screw around with CSS to emulate it.&#160;<a href="#fnref:8" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-<li id="fn:9">
-<p>In the definition we use \(\alpha\) to mean the associator, but in this context, \(\alpha\) is already used for natural transformations of endofunctors. For this reason we use \(\psi\) as the associator.&#160;<a href="#fnref:9" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>In the definition we use \(\alpha\) to mean the associator, but in this context, \(\alpha\) is already used for natural transformations of endofunctors. For this reason we use \(\psi\) as the associator.&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>
