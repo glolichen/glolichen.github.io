@@ -1,12 +1,10 @@
 ---
-title: A Monad is a Monoid in the Category of Endofunctors (WIP)
+title: A Monad is a Monoid in the Category of Endofunctors
 author: 'Jayden Li'
-date: "2026-11-28"
+date: "2026-12-20"
 ---
 
-**In progress!**
-
-*Warning: this website probably loads slowly because of the large amount of \(\LaTeX\) used.*
+*Warning: this website may load slowly because of the large amount of \(\LaTeX\) used.*
 
 I learned some category theory and abstract algebra in Math 55a at Harvard, so here's (trying to) understand the [Infamous](https://www.reddit.com/r/ProgrammerHumor/comments/1ctgnng/amonadisamonoidinthecategoryofendofunctors/) [Sentence](https://james-iry.blogspot.com/2009/05/brief-incomplete-and-mostly-wrong.html).
 
@@ -756,14 +754,14 @@ A *monoid object* in the \(\CC\) is an object \(M\in\Ob(\CC)\) together with the
 - Multiplication: \(\mu: M\otimes M\to M\).
 - Unit: \(\eta: I\to M\).
 
-such that the following pentagon diagram:
+such that the following two diagrams commute. This one is the *associativity law*:
 \[\begin{CD}
 (M\otimes M)\otimes M @>{\alpha}>> M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
 @V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
 M\otimes M @>{\mu}>> M @= M \\
 \end{CD}
 \]
-and the unitor diagram:
+And this one is the *unit law*:
 \[
 \begin{CD}
 I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
@@ -771,7 +769,7 @@ I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \
 M @= M @= M
 \end{CD}
 \]
-both commute. The pentagon diagram is similar to that of the monoidal category: we can get \((M\otimes M)\otimes M\) down to just \(M\) by applying the multiplication operation \(\mu\) twice, or equivalently by reparenthesizing first with the associator, and then multiplying twice. The unitor diagram says that you can use the unit morphism \(\eta\) to get \(I\otimes M\) or \(M\otimes I\) to \(M\) in two ways: by applying the left or right unitors directly, or by using the unit morphism \(\eta\) to get them down to \(M\otimes M\) first, and then using multiplication \(\mu\). {{< p_qed >}}
+The associativity diagram is similar to the pentagon diagram: we can get \((M\otimes M)\otimes M\) down to just \(M\) by applying the multiplication operation \(\mu\) twice, or equivalently by reparenthesizing first with the associator, and then multiplying twice. The unit law says that you can use the unit morphism \(\eta\) to get \(I\otimes M\) or \(M\otimes I\) to \(M\) in two ways: by applying the left or right unitors directly, or by using the unit morphism \(\eta\) to get them down to \(M\otimes M\) first, and then using multiplication \(\mu\). {{< p_qed >}}
 
 <details open>
 <summary>Example: Monoid in abstract algebra</summary>
@@ -797,13 +795,15 @@ Checking the pentagon and unitor axioms are left as an exercise to the reader.
 
 Now suppose we have a monoid object \(M\) in \(\Set\) with multiplication \(\mu\) and unit \(\eta\). \(M\) is simply a set. Then \(\mu:M\times M\to M\) is simply the monoid law/operation, and \(\eta\) is the map from \(\star\) to the identity \(e\) in the monoid \(M\). 
 
-\(\mu\) takes a pair of elements in \(M\) to an element in \(M\), so the (supposed) monoid law is closed. The identity axiom \(ea=ae=a\) for all \(a\in M\) is guaranteed by the unitor axiom, and associativity \(a(bc)=(ab)c\) follows from the pentagon diagram.
+\(\mu\) takes a pair of elements in \(M\) to an element in \(M\), so the monoid law is closed. The identity axiom \(ea=ae=a\) for all \(a\in M\) is guaranteed by the unitor axiom, and associativity \(a(bc)=(ab)c\) follows from the pentagon diagram.
 </details>
+
+## Monads
 
 Recall that the category of endofunctors \(\End(\CC)\) have objects endofunctors \(\CC\to\CC\), morphisms natural transformations between endofunctors, and is made a monoidal category with tensor product given by composition of endofunctors. Further recall that the unit object in \(\End(\CC)\) is the identity endofunctor \(\Id_\CC\) mapping each object/endomorphism and morphism/natural transformation to itself.
 
 A monad in \(\CC\) is a monoid object in \(\End(\CC)\), that is:
-- An object/endomorphism \(M\in\Ob(\End(\CC))\);
+- An object \(M\in\Ob(\End(\CC))\), that is an endofunctor \(M:\CC\to\CC\) in \(\CC\);
 - A morphism \(\mu:M\otimes M\to M\), that is a natural transformation \(\mu:M\circ M\Rightarrow M\);
 - A morphism \(\eta:I\to M\), that is a natural transformation \(\eta:\Id_\CC\Rightarrow M\).
 
@@ -814,7 +814,7 @@ Recall that the associator and unitors of \(\End(\CC)\) are identities: for obje
     =F\circ(G\circ H)
     =F\otimes(G\otimes H)
 \]
-Likewise the unit object is chosen to be \(\Id_\CC\), and:
+Likewise the unit object is chosen to be \(\Id_\CC\), and thus for any functor \(F\), by definition of the identity functor:
 \[
     I\otimes F
     =\Id_\CC \circ F
@@ -822,35 +822,63 @@ Likewise the unit object is chosen to be \(\Id_\CC\), and:
     =F\circ\Id_\CC
     =F\otimes I
 \]
-So the associator and unitor morphisms in \(\End(\CC)\) are simply the identity. More specifically they are the identity natural transformations: \(\alpha_{F,G,H}=1_{F,G,H}\) and \(L_F=R_F=1_F\). The component at \(X\in\Ob(\CC)\) of these are \((\alpha_{F,G,H})_X=(1_{F,G,H})_X=\id_{F(G(H(X)))}\), which is the identity morphism of the object \(F(G(H(X)))\in\Ob(\CC)\), and likewise for \(1_F\).
+So the associator and unitor morphisms in \(\End(\CC)\) are simply the identity. More specifically they are the identity natural transformations: \(\alpha_{F,G,H}=1_{F\circ G\circ H}\) and \(L_F=R_F=1_F\), the natural transformation from any endofunctor to itself. The component (recall a component at an object of a natural transformation is a morphism) at \(X\in\Ob(\CC)\) of these are \((\alpha_{F,G,H})_X=(1_{F\circ G\circ H})_X=\id_{F(G(H(X)))}\), which is the identity morphism of the object \(F(G(H(X)))\in\Ob(\CC)\), and likewise for \(1_F\). Note that "\(\id_M\)" is the identity morphism in the category \(\End(\CC)\), so it's actually a natural transformation. For that reason, it should really say \(1_M\), which we use from now on.
 
-Therefore the pentagon and unitor axioms for monoid objects reduce to (recall \(\otimes=\circ\)):
+Therefore, in the category of endofunctors \(\End(\CC)\), the associativity law for monoid objects reduces to:
 \[\begin{CD}
-(M\otimes M)\otimes M @= M\otimes(M\otimes M) @>{\id_M\otimes\mu}>> M\otimes M \\
-@V{\mu\otimes\id_M}VV @. @VV{\mu}V \\
-M\otimes M @>{\mu}>> M @= M \\
+(M\otimes M)\otimes M @= M\otimes(M\otimes M) @>{1_M\otimes\mu}>> M\otimes M \\
+@V{\mu\otimes1_M}VV @. @VV{\mu}V \\
+M\otimes M @>{\mu}>> M @= M
 \end{CD}
 \]
-and the unitor diagram:
+and the unit law reduces to (recall unit object \(I=\Id_\CC\), the identity endofunctor):
 \[
 \begin{CD}
-I\otimes M @>{\eta\otimes\id_M}>> M\otimes M @<{\id_M\otimes\eta}<< M\otimes I \\
-@V{L_M}VV @VV{\mu}V @VV{R_X}V \\
+I\otimes M @>{\eta\otimes1_M}>> M\otimes M @<{1_M\otimes\eta}<< M\otimes I \\
+@| @VV{\mu}V @| \\
 M @= M @= M
 \end{CD}
 \]
+Which means the choice of \(M,\mu,\eta\) must satisfy:
+\[
+    \boxed{\begin{aligned}
+    \mu\circ(\mu\otimes1_M)
+    &=\mu\circ(1_M\otimes\mu) \\
+    \mu\circ(\eta\otimes1_M)
+    &=\mu\circ(1_M\otimes\eta)
+    =1_M
+    \end{aligned}}
+\]
+So any monad \(M,\mu,\eta\) in the category of endofunctors \(\End(\CC)\) of a category \(\CC\) most satisfy the two laws above.
 
+## Monads Informally
 
+Informally, we describe a monad as such: we already have an existing layer of structure from the category \(\CC\). A monoid \((M,\mu,\eta)\) gives an additional layer of structure: the endofunctor \(M:\CC\to\CC\) maps each object \(X\in\Ob(\CC)\) to an "enhanced" version \(M(X)\), also an object in \(\CC\).
 
-To read these in \(\CC\), we compute the components of the four tensor products, using \((\alpha\otimes\beta)_X=\alpha_{G'(X)}\circ F(\beta_X)\) for \(\alpha:F\Rightarrow F'\), \(\beta:G\Rightarrow G'\), and the fact that functors preserve identities:
-\[\begin{aligned}
-    (\mu\otimes 1_T)_X&=\mu_{T(X)}\circ T(T(\id_{T(X)}))=\mu_{T(X)}, &\qquad
-    (1_T\otimes\mu)_X&=\id_{T(T(X))}\circ T(\mu_X)=T(\mu_X), \\
-    (\eta\otimes 1_T)_X&=\eta_{T(X)}\circ\Id_\CC(\id_{T(X)})=\eta_{T(X)}, &\qquad
-    (1_T\otimes\eta)_X&=\id_{T(T(X))}\circ T(\eta_X)=T(\eta_X).
-\end{aligned}\]
+\(\eta:I\to M\) is a morphism in \(\End(\CC)\), i.e. a natural transformation. Note the unit object \(I=\Id_\CC\) is the identity endofunctor \(\CC\to\CC\). \(eta\) is a natural transformation from this to the monad's endofunctor \(M\). Its component at \(X\in\Ob(\CC)\) is thus a morphism \(\eta_X:X\to M(X)\). So the component \(\eta_X\) maps each object \(X\) to an enhanced object \(M(X)\) in a standard way, and that is the function of \(\eta\).
 
+\(\mu:M\otimes M\to M\) is a way to "flatten" the "enhancement": we use it to transform a twice-enhanced object (\(M\otimes M\) means we applied the enhancor twice) to a normal enhanced object. To see this, notice \(\mu\) is the natural transformation \(M\circ M\Rightarrow M\), and that the component of \(\mu\) at \(X\in\Ob(\CC)\) is a morphism \(\mu_X:M(M(X))\to M(X)\).
 
+To further illustrate this, see the following example:
+
+<details open>
+<summary>Example: the list monad</summary>
+
+Recall the category of sets \(\Set\). Unlike sets, lists can store the number of times a certain element appears, and the order of the elements. We can define the *list monad* \(M,\mu,\eta\) in \(\Set\) to encode these two additional properties as such:
+- \(M\) maps each object/set \(S\in\Ob(\Set)\) to the *set* of finite sequences (lists) with elements from \(S\), which is also an object in \(\Set\). For example, if \(S=\{1,2\}\), then:
+\[
+    M(S)=\{(),(1),(2),(1,1),(1,2),(2,1),(2,2),(1,1,1),(1,1,2),\ldots\}
+\]
+Note that unlike a set, \((1,2)\) and \((2,1)\) are separate elements, and an element can appear more than once, as in \((1,1)\).
+- \(\eta\) is the standard way to view an element as a list. We define the components of \(\eta\) as such: for any object/set \(S\), \(\eta_S:S\to M(S)\) maps the elements of the set \(S\) to a list containing just that element. That is, if \(S=\{1,2\}\), then \(\eta_S(1)=(1)\) and \(\eta_S(2)=(2)\), where \((1)\) and \((2)\) are single element lists.
+- Finally, an element of the "twice-enhanced" object \(M(M(S))\) is a list containing lists. If \(S=\{1,2\}\) then \(A=((1,2),(1,1),(2))\in M(M(S))\). \(\mu:M\otimes M\to M\) will flatten such lists: its component at \(S\) is a map \(\mu_S:M(M(S))\to M(S)\). We do this by concatenation, for example, applying this to \(A\) gives \(\mu_S(A)=(1,2,1,1,2)\).
+
+Of course we should verify the two monad laws above, but I'm lazy. This is the list monad we can use to add the properties of order and multiplicity.
+</details>
+
+## Conclusion
+
+If you made it this far, thank you very much for reading. I've been working on this article on and off for around two months and I found it very rewarding. I did not discuss monads in functional programming at all in this article, and I might write another article focusing on that subject exclusively in the future.
 
 ## References {.unnumbered}
 
